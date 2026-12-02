@@ -35,6 +35,26 @@ const target=process.env.SITE || 'http://127.0.0.1:8765';
   await click(page.getByRole('button',{name:'Turn around'}));await page.locator('#doorWall').waitFor();assert.equal(await page.locator('.work-note summary').isVisible(),false);await click(page.locator('#turnRoom'));
   await click(page.getByRole('link',{name:'Enter the house through the Front Hall'}));await page.waitForURL('**/house.html?room=foyer');await shot('foyer');
   await click(page.getByRole('button',{name:'Open house floor plan'}));await page.locator('#map').waitFor();await shot('map');await click(page.locator('#closeMap'));
+  const print=page.getByRole('link',{name:'View Oh Buoy in the Gallery'});
+  if(name==='desktop'){
+    await page.keyboard.press('Tab');
+    for(let i=0; i<30 && !(await print.evaluate(el=>el===document.activeElement));i++) await page.keyboard.press('Tab');
+    assert.equal(await print.evaluate(el=>el===document.activeElement),true,'Keyboard can reach the print');
+    await shot('foyer-print');await page.keyboard.press('Enter');
+  }else{
+    for(let i=0;i<5;i++){
+      const box=await print.boundingBox(), center=box.x+box.width/2;
+      if(center>26&&center<width-26)break;
+      await click(page.locator('#left'));
+    }
+    await shot('foyer-print');await click(print);
+  }
+  await page.waitForURL('**/gallery.html?from=foyer&art=*');
+  await page.locator('#artwork[alt^="Oh Buoy"]').waitFor();
+  assert.ok(await page.locator('#artwork').evaluate(el=>el.complete&&el.naturalWidth>0));
+  await click(page.getByRole('link',{name:'← Front Hall'}));
+  await page.waitForURL('**/house.html?room=foyer&view=print');
+  const returned=await print.boundingBox();assert.ok(returned.x+returned.width/2>0&&returned.x+returned.width/2<width);
   await go('/gallery.html');const before=await page.locator('#counter').innerText();await shot('gallery');
   await noOverlap(['#returnButton','.commissions','#previous','#next']);
   await click(page.getByRole('button',{name:'Next artwork',exact:true}));assert.notEqual(await page.locator('#counter').innerText(),before);

@@ -73,6 +73,8 @@ function living(){return '<svg class="house-scene house-photo" xmlns="'+NS+'" vi
 '</svg>';}
 function foyer(){return '<svg class="house-scene house-photo" xmlns="'+NS+'" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">'+grad()+
 '<image href="assets/front-room-doors.webp" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>'+
+'<image href="assets/front-art/buoy.webp" x="482" y="278" width="105" height="105" opacity=".92" style="filter:brightness(.89) saturate(.84)"/>'+
+'<rect x="482" y="278" width="105" height="105" fill="none" stroke="#412719" stroke-opacity=".38" stroke-width="1"/>'+
 '<ellipse id="scene-star-glow" cx="1120" cy="480" rx="150" ry="150" fill="url(#glow)"/>'+
 '<image href="assets/studio-note-star.webp" x="1092" y="447" width="64" height="64"/>'+
 '<rect width="1600" height="900" fill="url(#night)" opacity=".18" pointer-events="none"/>'+
