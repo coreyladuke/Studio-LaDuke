@@ -310,6 +310,21 @@
     .mounted-art:focus-visible { outline:3px solid #f2bf72; outline-offset:2px }
     .mounted-art.lamp { clip-path:polygon(0 0,36% 0,25% 22%,30% 34%,100% 53%,100% 100%,0 100%) }
     .mounted-art.pencils { clip-path:polygon(0 0,100% 0,100% 82%,80% 79%,62% 100%,4% 100%,4% 66%,0 64%) }
+    /* Paper prints inherit the wall's amber light. Screens and book covers keep their own finish. */
+    .mounted-art-wall .mounted-art:not(.tablet) {
+      background:linear-gradient(127deg,#bea17f,#ab8a67 58%,#947451);
+    }
+    .mounted-art-wall .mounted-art:not(.tablet) img {
+      mix-blend-mode:multiply;
+      filter:saturate(.94);
+    }
+    .mounted-art-wall .mounted-art:not(.tablet)::after {
+      background:linear-gradient(120deg,#edd0a620,transparent 37%,#26170d29);
+      box-shadow:inset 1px 2px 4px #25140aaa,inset -1px -1px 0 #e9d0ad45;
+    }
+    .front-room.lamp-off .mounted-art-wall .mounted-art:not(.tablet) {
+      background:linear-gradient(127deg,#938374,#7d7164);
+    }
     .mounted-art.tablet { background:#bdb6a9; border-radius:7px }
     .mounted-art.tablet::after { background:linear-gradient(109deg,#161d28a1,transparent 65%,#e6dbc945) }
     .mounted-art.cover-on-shelf {

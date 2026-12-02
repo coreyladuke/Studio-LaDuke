@@ -73,8 +73,13 @@ function living(){return '<svg class="house-scene house-photo" xmlns="'+NS+'" vi
 '</svg>';}
 function foyer(){return '<svg class="house-scene house-photo" xmlns="'+NS+'" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">'+grad()+
 '<image href="assets/front-room-doors.webp" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>'+
-'<image href="assets/front-art/buoy.webp" x="482" y="278" width="105" height="105" opacity=".92" style="filter:brightness(.89) saturate(.84)"/>'+
-'<rect x="482" y="278" width="105" height="105" fill="none" stroke="#412719" stroke-opacity=".38" stroke-width="1"/>'+
+'<defs><filter id="foyer-print-paper" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".79 0 0 0 0  0 .68 0 0 0  0 0 .53 0 0  0 0 0 1 0"/></filter>'+
+'<linearGradient id="foyer-print-light" x2="100%" y2="90%"><stop stop-color="#fff0cd" stop-opacity=".04"/><stop offset=".56" stop-color="#b2784a" stop-opacity="0"/><stop offset="1" stop-color="#321a0c" stop-opacity=".23"/></linearGradient></defs>'+
+'<path d="M478 387V274H591L587 278H482V383Z" fill="#523424" opacity=".49"/>'+
+'<path d="M478 387H591V274L587 278V383H482Z" fill="#e0b385" opacity=".59"/>'+
+'<image href="assets/front-art/buoy.webp" x="482" y="278" width="105" height="105" filter="url(#foyer-print-paper)"/>'+
+'<rect x="482" y="278" width="105" height="105" fill="url(#foyer-print-light)"/>'+
+'<path d="M482 382V278H586" fill="none" stroke="#382319" stroke-opacity=".54" stroke-width="1.5"/>'+
 '<ellipse id="scene-star-glow" cx="1120" cy="480" rx="150" ry="150" fill="url(#glow)"/>'+
 '<image href="assets/studio-note-star.webp" x="1092" y="447" width="64" height="64"/>'+
 '<rect width="1600" height="900" fill="url(#night)" opacity=".18" pointer-events="none"/>'+
