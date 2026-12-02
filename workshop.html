@@ -1453,6 +1453,7 @@
     }
   </style>
   <link rel="stylesheet" href="assets/room-controls.css?v=4">
+  <link rel="stylesheet" href="assets/studio-finish.css?v=1">
 </head>
 
 <body class="studio-room workshop-scene">
@@ -1903,7 +1904,7 @@
         type="button"
         aria-label="Previous track"
       >
-        ◀
+        ◀︎
       </button>
 
       <button
@@ -1912,7 +1913,7 @@
         type="button"
         aria-label="Play or pause"
       >
-        ▶
+        ▶︎
       </button>
 
       <button
@@ -1921,7 +1922,7 @@
         type="button"
         aria-label="Next track"
       >
-        ▶
+        ▶︎
       </button>
 
       <button
@@ -2361,9 +2362,10 @@
         track.title + " · " + track.artist;
 
       const playing = !workshopStereo.paused;
+      stereoPlayPause.dataset.playing = String(playing);
 
       stereoPlayPause.textContent =
-        playing ? "Ⅱ" : "▶";
+        playing ? "Ⅱ︎" : "▶︎";
 
       stereoHotspot.classList.toggle(
         "is-playing",

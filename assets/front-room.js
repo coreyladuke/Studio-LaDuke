@@ -43,27 +43,29 @@ let scene;
 
 function setMount(link, points, scaleX, scaleY) {
   const [p0, p1, p2, p3] = points.map(([x, y]) => ({ x: x * scaleX, y: y * scaleY }));
-  const width = Math.hypot(p1.x - p0.x, p1.y - p0.y);
-  const height = Math.hypot(p3.x - p0.x, p3.y - p0.y);
-  const dx1 = p1.x - p2.x;
-  const dx2 = p3.x - p2.x;
-  const dy1 = p1.y - p2.y;
-  const dy2 = p3.y - p2.y;
-  const ex = p0.x - p1.x + p2.x - p3.x;
-  const ey = p0.y - p1.y + p2.y - p3.y;
-  const cross = dx1 * dy2 - dx2 * dy1;
-  const g = (ex * dy2 - dx2 * ey) / cross;
-  const h = (dx1 * ey - ex * dy1) / cross;
-  const a = (p1.x - p0.x + g * p1.x) / width;
-  const b = (p3.x - p0.x + h * p3.x) / height;
-  const d = (p1.y - p0.y + g * p1.y) / width;
-  const e = (p3.y - p0.y + h * p3.y) / height;
+  // Fit the midpoints of all four photographed edges. The previous projective
+  // matrix rendered the hit region correctly in Chromium but applied a second
+  // perspective distortion to the art layer in WebKit. A 2D fitted placement
+  // keeps the art and its target on the same physical frame on both engines.
+  const right = {
+    x: (p1.x - p0.x + p2.x - p3.x) / 2,
+    y: (p1.y - p0.y + p2.y - p3.y) / 2
+  };
+  const down = {
+    x: (p3.x - p0.x + p2.x - p1.x) / 2,
+    y: (p3.y - p0.y + p2.y - p1.y) / 2
+  };
+  const width = Math.hypot(right.x, right.y);
+  const height = Math.hypot(down.x, down.y);
+  const left = (p0.x + p1.x + p2.x + p3.x) / 4 - (right.x + down.x) / 2;
+  const top = (p0.y + p1.y + p2.y + p3.y) / 4 - (right.y + down.y) / 2;
+  if (!width || !height) return;
 
   link.style.left = "0";
   link.style.top = "0";
   link.style.width = `${width}px`;
   link.style.height = `${height}px`;
-  link.style.transform = `matrix3d(${a},${d},0,${g / width},${b},${e},0,${h / height},0,0,1,0,${p0.x},${p0.y},0,1)`;
+  link.style.transform = `matrix(${right.x / width},${right.y / width},${down.x / height},${down.y / height},${left},${top})`;
 }
 
 function placeFrontRoom() {

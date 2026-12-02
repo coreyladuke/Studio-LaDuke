@@ -87,10 +87,11 @@ body.directed-house #plate .prop .hint{pointer-events:none}
 #roomPassages{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}
 #roomPassages button{min-height:44px;color:#452b1c;border:1px solid #8b6849;background:#ecdbbe;padding:6px 9px}
 </style>
+  <link rel="stylesheet" href="assets/studio-finish.css?v=1">
 </head>
 <body>
-<a id="frontLink" href="index.html">↖ Front door</a>
-<button id="mapOpen" type="button" aria-label="Open house floor plan" title="House floor plan">⌂</button>
+<a id="frontLink" href="index.html"><span aria-hidden="true">‹&nbsp;</span> Front door</a>
+<button id="mapOpen" type="button" aria-label="Open house floor plan" title="House floor plan"><span class="plan-label" aria-hidden="true">Plan</span></button>
 <main id="camera" aria-label="Explore Studio LaDuke House">
  <div id="plate" role="group" aria-label="Your current room">
   <div id="painting" aria-hidden="true"></div>
