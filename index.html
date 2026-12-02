@@ -979,6 +979,51 @@
       }
       .front-scene .front-toast { bottom: max(calc(13.6% + env(safe-area-inset-bottom)), 100px); }
     }
+    .work-note {
+      position: fixed;
+      z-index: 24;
+      top: max(8px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: min(16rem, calc(100vw - 1rem));
+      color: #302018;
+      line-height: 1.2;
+    }
+    .work-note summary {
+      width: max-content;
+      margin: auto;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      padding: 0 .75rem;
+      background: #e9dbc2 url("assets/notice-paper.webp") center / 360px;
+      box-shadow: 1px 2px #8e765b, 3px 5px 10px #170e09aa;
+      border-radius: 2px;
+      font-size: .92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .work-note summary::-webkit-details-marker { display: none; }
+    .work-note summary::after { content: "+"; font-family: system-ui, sans-serif; }
+    .work-note[open] summary::after { content: "−"; }
+    .work-note nav {
+      margin-top: 5px;
+      padding: .25rem .7rem;
+      background: #ebdcc4 url("assets/notice-paper.webp") center / 360px;
+      box-shadow: 1px 2px #8e765b, 3px 5px 10px #170e09aa;
+    }
+    .work-note a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      color: inherit;
+      text-underline-offset: .2em;
+    }
+    .work-note a + a { border-top: 1px solid #6d513c55; }
+    .work-note :focus-visible { outline: 2px solid #302018; outline-offset: -3px; }
+    .front-scene:has(#turnRoom[aria-expanded="true"]) .work-note { visibility: hidden; }
   </style>
   <link rel="stylesheet" href="assets/room-controls.css?v=4">
 </head>
@@ -1001,7 +1046,7 @@
       <a class="mounted-art mount-tall hump-day" style="left:82.534247%;top:16.434540%;width:12.557078%;height:4.122563%" href="gallery.html?from=front-room&amp;art=9EAA20AB-901D-41E1-AC98-64455D1A291D.png"><img src="assets/front-art/hump-day.webp" alt="Hump Day" decoding="async"></a>
     </div>
 
-    <a class="enter" href="house.html?room=living" aria-label="Enter the house and living room"><span>Enter</span></a>
+    <a class="enter" href="house.html?room=foyer" aria-label="Enter the house through the Front Hall"><span>Enter</span></a>
 
     <button class="room-hotspot lamp-hotspot" id="lampHotspot" type="button" aria-label="Turn the desk lamp off or on"></button>
     <button class="room-hotspot guitar-hotspot" id="guitarHotspot" type="button" aria-label="Play the guitar"></button>
@@ -1029,6 +1074,14 @@
     </a>
   </div>
 
+  <details class="work-note">
+    <summary>Studio work</summary>
+    <nav aria-label="Find Studio LaDuke work">
+      <a href="gallery.html">View the gallery</a>
+      <a href="projects.html#workshop">Workshop services</a>
+      <a href="commissions/">Prepare a commission brief</a>
+    </nav>
+  </details>
   <button class="turn-room" id="turnRoom" type="button" aria-controls="doorWall" aria-expanded="false">Turn around</button>
   <section class="door-wall" id="doorWall" aria-label="Doors off the Front Room" hidden>
     <div class="door-plate">
@@ -1077,7 +1130,7 @@
         Front Room
       </a>
 
-      <a class="menu-link" href="house.html?room=living">
+      <a class="menu-link" href="house.html?room=foyer">
         Explore The House
       </a>
 
@@ -1098,7 +1151,7 @@
       </a>
 
       <a class="menu-link" href="commissions/">
-        Commission Mission Control
+        Prepare a commission brief
       </a>
 
       <a class="menu-link" href="books.html">
