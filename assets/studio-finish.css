@@ -307,7 +307,7 @@ body.directed-house #map .house3d-map-door strong { font-family: var(--studio-le
 }
 
 /* The print lives in the photographed frame, not over the hallway. */
-.scene-foyer .foyer-gallery {
+.room-print {
   position: absolute;
   display: block;
   pointer-events: auto;
@@ -316,8 +316,8 @@ body.directed-house #map .house3d-map-door strong { font-family: var(--studio-le
   outline-offset: 3px;
   z-index: 2;
 }
-.scene-foyer .foyer-gallery:hover,
-.scene-foyer .foyer-gallery:focus-visible {
+.room-print:hover,
+.room-print:focus-visible {
   outline: 2px solid #f4d19c;
   box-shadow: inset 0 0 14px #f8d09840;
 }

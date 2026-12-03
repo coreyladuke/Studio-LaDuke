@@ -38,12 +38,15 @@
   </main>
   <script>
   (()=>{"use strict";
-    const files=["IMG_3211.jpeg","9EAA20AB-901D-41E1-AC98-64455D1A291D.png","8E115567-F28C-456A-8E51-6EB4BA67B0A3.png","5009BA2B-780C-4A6C-A6AA-4B5CDD3174C6.png","03DE2160-F40A-4D77-BA2F-030FAC8C7AE7.png","650B0A6A-1B85-4665-82D7-95FF79C8761E.png","D649A1E7-F73A-4529-8F41-05A5524C4C8E.png","7528563F-9204-4651-A65A-2A7450DCE740.png","193005A4-396A-42B8-895F-3D32037BB744.png","650E29C5-1949-4A2D-9B0C-9F2B31BB3934.png","3ABA2FB4-184C-4FB1-8D85-4118FA503931.png","4F9C4F6E-34A2-494D-847B-AB3DDA3E75AA.png","52095D7B-9D55-4D6C-A87C-DA519D179B9A.png","IMG_0082.jpeg","IMG_0014.jpeg","9F7F0E8D-FD9F-43F4-863E-308974B7AD58.jpeg","9258DAB5-6EFA-4099-8DC9-EAD700BDA166.png"];
-    const known={"9EAA20AB-901D-41E1-AC98-64455D1A291D.png":"Hump Day","8E115567-F28C-456A-8E51-6EB4BA67B0A3.png":"Feel the Burn","5009BA2B-780C-4A6C-A6AA-4B5CDD3174C6.png":"King Salmon","650B0A6A-1B85-4665-82D7-95FF79C8761E.png":"Oh Buoy","7528563F-9204-4651-A65A-2A7450DCE740.png":"Nightlight","3ABA2FB4-184C-4FB1-8D85-4118FA503931.png":"Ketchikan Crab"};
+    const files=["IMG_3211.jpeg","9EAA20AB-901D-41E1-AC98-64455D1A291D.png","8E115567-F28C-456A-8E51-6EB4BA67B0A3.png","5009BA2B-780C-4A6C-A6AA-4B5CDD3174C6.png","03DE2160-F40A-4D77-BA2F-030FAC8C7AE7.png","650B0A6A-1B85-4665-82D7-95FF79C8761E.png","D649A1E7-F73A-4529-8F41-05A5524C4C8E.png","7528563F-9204-4651-A65A-2A7450DCE740.png","193005A4-396A-42B8-895F-3D32037BB744.png","650E29C5-1949-4A2D-9B0C-9F2B31BB3934.png","3ABA2FB4-184C-4FB1-8D85-4118FA503931.png","4F9C4F6E-34A2-494D-847B-AB3DDA3E75AA.png","52095D7B-9D55-4D6C-A87C-DA519D179B9A.png","IMG_0082.jpeg","IMG_0014.jpeg","9F7F0E8D-FD9F-43F4-863E-308974B7AD58.jpeg","9258DAB5-6EFA-4099-8DC9-EAD700BDA166.png","pickled-herring.webp"];
+    const known={"pickled-herring.webp":"Pickled Herring","9EAA20AB-901D-41E1-AC98-64455D1A291D.png":"Hump Day","8E115567-F28C-456A-8E51-6EB4BA67B0A3.png":"Feel the Burn","5009BA2B-780C-4A6C-A6AA-4B5CDD3174C6.png":"King Salmon","650B0A6A-1B85-4665-82D7-95FF79C8761E.png":"Oh Buoy","7528563F-9204-4651-A65A-2A7450DCE740.png":"Nightlight","3ABA2FB4-184C-4FB1-8D85-4118FA503931.png":"Ketchikan Crab"};
     const gallery=document.getElementById("gallery"),art=document.getElementById("artwork"),left=document.getElementById("previousArtwork"),right=document.getElementById("nextArtwork"),frame=document.getElementById("mainFrame"),caption=document.getElementById("caption"),counter=document.getElementById("counter"),error=document.getElementById("loadingError"),back=document.getElementById("returnButton"),hint=document.getElementById("hint");let index=1,startX=0,close=false;
     const params=new URLSearchParams(location.search);
     const requested=params.get("art");if(files.includes(requested))index=files.indexOf(requested);
-    if (params.get("from")==="foyer") {
+    if (params.get("from")==="dining") {
+      back.href = "house.html?room=dining&view=print";
+      back.textContent = "← Dining Nook";
+    } else if (params.get("from")==="foyer") {
       back.href = "house.html?room=foyer&view=print";
       back.textContent = "← Front Hall";
     } else if (document.referrer) {
@@ -60,6 +63,7 @@
       }
     }
     const presentations={
+      "pickled-herring.webp":{src:"assets/gallery-prepped/pickled-herring.webp",mat:"poster"},
       "3ABA2FB4-184C-4FB1-8D85-4118FA503931.png":{src:"assets/gallery-prepped/ktn-crab.png",mat:"crab"},
       "4F9C4F6E-34A2-494D-847B-AB3DDA3E75AA.png":{src:"assets/gallery-prepped/halibut.png",mat:"halibut"},
       "5009BA2B-780C-4A6C-A6AA-4B5CDD3174C6.png":{src:"assets/gallery-prepped/king-salmon.png",mat:"salmon"}

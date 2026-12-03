@@ -80,6 +80,14 @@ function scene(which){
  const bg=src.includes("https://images.pexels.com/")?
  '<image href="'+fallback+'" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/><image href="'+src+'" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>':
  '<image href="'+src+'" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>';
+ const wallArt=which==="dining"?
+  '<g aria-hidden="true" transform="matrix(1 .24 -.023 .94 139 174)">'+
+  '<rect x="3" y="6" width="180" height="180" rx="4" fill="#150c06" opacity=".64"/>'+
+  '<rect width="180" height="180" rx="4" fill="#251d17" stroke="#665540" stroke-width="2"/>'+
+  '<image href="assets/gallery-prepped/pickled-herring.webp" x="5" y="5" width="170" height="170" style="filter:brightness(.84) saturate(.86)"/>'+
+  '<path d="M3 176V3H176" fill="none" stroke="#d3ba8f" stroke-opacity=".40" stroke-width="1.4"/>'+
+  '<circle cx="8" cy="8" r="1.7" fill="#a99a80"/><circle cx="172" cy="172" r="1.7" fill="#9a856a"/>'+
+  '</g>':"";
  let special="";
  if(["vault","pantry"].includes(which)){
   special='<g class="scene-reveal"><rect x="280" y="120" width="1040" height="650" rx="9" fill="#160e0a" opacity=".84"/>'+
@@ -113,7 +121,7 @@ function scene(which){
  '<defs><radialGradient id="houseWarm"><stop stop-color="#f7cb8b" stop-opacity=".32"/><stop offset=".45" stop-color="#edb55a" stop-opacity=".13"/><stop offset="1" stop-color="#df9d4d" stop-opacity="0"/></radialGradient>'+
  '<radialGradient id="houseVignette"><stop offset=".44" stop-color="#0b1716" stop-opacity="0"/><stop offset="1" stop-color="#081011" stop-opacity=".73"/></radialGradient>'+
  '<radialGradient id="houseSpot"><stop stop-color="#ffe9ae" stop-opacity=".8"/><stop offset=".4" stop-color="#e9bf77" stop-opacity=".35"/><stop offset="1" stop-color="#efbd66" stop-opacity="0"/></radialGradient></defs>'+
- bg+
+ bg+wallArt+
  '<rect width="1600" height="900" fill="#15211d" opacity=".19" pointer-events="none"/>'+
  '<ellipse cx="'+r.warm[0]+'" cy="'+r.warm[1]+'" rx="380" ry="340" fill="url(#houseWarm)" pointer-events="none"/>'+
  '<rect width="1600" height="900" fill="url(#houseVignette)" pointer-events="none"/>'+
