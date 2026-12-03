@@ -75,7 +75,7 @@ document.querySelector("#download").addEventListener("click", () => {
   link.download = "studio-laduke-project-brief.txt";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  status.textContent = "Download requested. No information was sent.";
+  status.textContent = "Download requested: studio-laduke-project-brief.txt. Nothing was sent to the studio.";
 });
 
 send.addEventListener("click", async () => {

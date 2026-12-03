@@ -90,6 +90,15 @@
     .workshop-door{left:0;top:0;width:12.5%;height:100%;border-radius:0}
     .firepit{left:19%;top:41%;width:13%;height:21%}
     .firewood{left:9.5%;top:35.5%;width:8.5%;height:9%;min-height:44px;z-index:16}
+    .woods-moss-face{
+      right:56.55%;top:20.7%;width:4.8%;min-width:44px;height:16.4%;min-height:50px;z-index:9;border:0
+    }
+    .woods-moss-face img{
+      position:absolute;right:0;top:0;width:82%;height:100%;object-fit:cover;object-position:20% 42%;
+      mask-image:radial-gradient(ellipse at 60% 49%,#000 10%,#000b 38%,transparent 73%);
+      filter:brightness(.68) saturate(.62) hue-rotate(11deg);opacity:.72;pointer-events:none
+    }
+    .woods-moss-face:hover img,.woods-moss-face:focus-visible img{filter:brightness(.91) saturate(.70);opacity:.96}
     .fort-trail{left:43.5%;top:11%;width:20%;height:54%}
     .greenhouse{left:66.5%;top:4%;width:33.5%;height:62%}
     .forest-cabinet{left:61.6%;top:33%;width:5.4%;height:22%;z-index:12;border-radius:5px;filter:drop-shadow(4px 6px 4px #020802)}
@@ -195,6 +204,7 @@
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
   </style>
   <link rel="stylesheet" href="assets/room-controls.css?v=1">
+  <link rel="stylesheet" href="assets/studio-finish.css?v=1">
 </head>
 <body class="studio-room woods-scene">
   <main class="scene-shell" id="sceneShell" aria-label="The Woods outside Studio LaDuke">
@@ -208,6 +218,7 @@
       <a class="hotspot workshop-door" href="house.html?room=porch" data-tip="Back into the House" aria-label="Return through the house back porch"></a>
       <button class="hotspot firepit" id="firepit" type="button" data-tip="Tend the fire" aria-label="Tend the fire pit"></button>
       <button class="hotspot firewood" id="firewood" data-tip="Add split cedar" type="button" aria-label="Put the split cedar on the fire"></button>
+      <a class="hotspot woods-moss-face" href="gallery.html?from=woods&amp;art=face-in-moss.webp" aria-label="Look closer at the face in the moss"><img src="assets/gallery-prepped/face-in-moss.webp" alt="" aria-hidden="true"></a>
       <a class="hotspot fort-trail" href="mavericks-fort.html" data-tip="Trail to Mav's Fort" aria-label="Follow the trail to Maverick's Fort"></a>
       <a class="hotspot greenhouse bob-threshold" href="bob.html?from=woods" data-tip="Enter Bob's greenhouse" aria-label="Enter Bob's World greenhouse"></a>
       <div class="greenhouse-art" aria-hidden="true">
@@ -330,7 +341,11 @@
     for(let i=0;i<22;i++){const light=document.createElement("i");light.className="firefly";light.style.left=`${18+Math.random()*64}%`;light.style.top=`${18+Math.random()*56}%`;light.style.setProperty("--speed",`${2.2+Math.random()*4}s`);light.style.setProperty("--delay",`${-Math.random()*5}s`);light.style.setProperty("--dx",`${-18+Math.random()*36}px`);light.style.setProperty("--dy",`${-14+Math.random()*28}px`);scene.appendChild(light)}
     updatePanBounds();
     let startingPosition = matchMedia("(max-width: 720px) and (orientation: portrait)").matches ? scene.offsetWidth * .18 : 0;
-    if (new URLSearchParams(location.search).get("from") === "bob") {
+    const returnFrom = new URLSearchParams(location.search).get("from");
+    if (returnFrom === "moss") {
+      const moss=document.querySelector(".woods-moss-face");
+      startingPosition=(scene.offsetWidth/2)-(moss.offsetLeft+moss.offsetWidth/2);
+    } else if (returnFrom === "bob") {
       let savedView;
       try { savedView = sessionStorage.getItem("studio-woods-view"); } catch {}
       startingPosition = savedView != null && Number.isFinite(Number(savedView)) ? maxPan * Number(savedView) : -maxPan;

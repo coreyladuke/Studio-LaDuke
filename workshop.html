@@ -772,6 +772,14 @@
     .stereo-controls.minimized .stereo-control:not(.stereo-minimize) {
       display: none;
     }
+    .stereo-caption { min-width: 0; flex: 1 1 auto; }
+    .stereo-controls.minimized .stereo-caption { display: none; }
+    .stereo-source {
+      display: block;
+      margin-top: 2px;
+      color: #f4e3bf;
+      font: .69rem/1.2 Arial, sans-serif;
+    }
     .stereo-now-playing {
       min-width:0; flex:1 1 auto; overflow:hidden; margin:0;
       white-space:nowrap; text-overflow:ellipsis;
@@ -1445,6 +1453,7 @@
     }
   </style>
   <link rel="stylesheet" href="assets/room-controls.css?v=4">
+  <link rel="stylesheet" href="assets/studio-finish.css?v=1">
 </head>
 
 <body class="studio-room workshop-scene">
@@ -1724,12 +1733,12 @@
         Directory
       </a>
 
-      <a class="menu-link" href="projects.html">
-        Projects
+      <a class="menu-link" href="projects.html#workshop">
+        Workshop services
       </a>
 
       <a class="menu-link" href="commissions/">
-        Commission Mission Control
+        Prepare a commission brief
       </a>
 
       <a class="menu-link" href="mavericks-fort.html">
@@ -1883,11 +1892,9 @@
     id="stereoControls"
     aria-label="Workshop stereo controls"
   >
-    <div
-      class="stereo-now-playing"
-      id="stereoNowPlaying"
-    >
-      Workshop stereo
+    <div class="stereo-caption">
+      <div class="stereo-now-playing" id="stereoNowPlaying">Workshop stereo</div>
+      <small class="stereo-source">Guest tracks, not <em>Moments</em></small>
     </div>
 
     <div class="stereo-buttons">
@@ -1897,7 +1904,7 @@
         type="button"
         aria-label="Previous track"
       >
-        ◀
+        ◀︎
       </button>
 
       <button
@@ -1906,7 +1913,7 @@
         type="button"
         aria-label="Play or pause"
       >
-        ▶
+        ▶︎
       </button>
 
       <button
@@ -1915,7 +1922,7 @@
         type="button"
         aria-label="Next track"
       >
-        ▶
+        ▶︎
       </button>
 
       <button
@@ -2355,9 +2362,10 @@
         track.title + " · " + track.artist;
 
       const playing = !workshopStereo.paused;
+      stereoPlayPause.dataset.playing = String(playing);
 
       stereoPlayPause.textContent =
-        playing ? "Ⅱ" : "▶";
+        playing ? "Ⅱ︎" : "▶︎";
 
       stereoHotspot.classList.toggle(
         "is-playing",

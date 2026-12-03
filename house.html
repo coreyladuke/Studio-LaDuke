@@ -87,10 +87,11 @@ body.directed-house #plate .prop .hint{pointer-events:none}
 #roomPassages{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}
 #roomPassages button{min-height:44px;color:#452b1c;border:1px solid #8b6849;background:#ecdbbe;padding:6px 9px}
 </style>
+  <link rel="stylesheet" href="assets/studio-finish.css?v=4">
 </head>
 <body>
-<a id="frontLink" href="index.html">↖ Front door</a>
-<button id="mapOpen" type="button" aria-label="Open house floor plan" title="House floor plan">⌂</button>
+<a id="frontLink" href="index.html"><span aria-hidden="true">‹&nbsp;</span> Front door</a>
+<button id="mapOpen" type="button" aria-label="Open house floor plan" title="House floor plan"><span class="plan-label" aria-hidden="true">Plan</span></button>
 <main id="camera" aria-label="Explore Studio LaDuke House">
  <div id="plate" role="group" aria-label="Your current room">
   <div id="painting" aria-hidden="true"></div>
@@ -104,8 +105,8 @@ body.directed-house #plate .prop .hint{pointer-events:none}
 <aside id="map" hidden aria-label="House floor plan"><button id="closeMap" aria-label="Close map" type="button">×</button><h2>The House</h2><div id="floorContents"></div></aside>
 <div id="dialogShade" hidden></div>
 <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" hidden><button id="closeDialog" aria-label="Close" type="button">×</button><h2 id="dialogTitle"></h2><p id="dialogText"></p><form id="codeForm" hidden><label for="codeInput">Three-digit code</label><input id="codeInput" required inputmode="numeric" pattern="[0-9]{3}" maxlength="3" autocomplete="off"><button type="submit">Unlock</button></form><div id="dialogButtons" class="buttons"></div></section>
-<script src="assets/house-v2.js"></script>
-<script src="assets/house-director.js?v=20261124-entry"></script>
+<script src="assets/house-v2.js?v=3"></script>
+<script src="assets/house-director.js?v=20261202-dining"></script>
 <script src="assets/house-adventure.js"></script>
 <script>
 "use strict";
@@ -113,7 +114,7 @@ body.directed-house #plate .prop .hint{pointer-events:none}
 const R={
  foyer:{n:"Front Hall",f:0,d:"A place to hang your coat and come inside.",e:[["Front door","index.html"],["Living room","living"],["Coat closet","coat"],["Workshop","workshop.html"],["Main hall","hall"]],p:[["star",1123,479,"The star","Five music notes arranged into the Studio LaDuke star."]]},
  coat:{n:"Coat Closet",f:0,d:"Boots, coats and a suspicious umbrella.",e:[["Front hall","foyer"]],p:[["chest",795,580,"A forgotten pocket","Old ticket stubs, guitar picks and useful little things."]]},
- living:{n:"Living Room",f:0,d:"Come in. Sit down. Stay a while.",e:[["Front hall","foyer"],["Dining room","dining"],["Back porch","porch","outside"]],p:[["sofa",951,718,"The record crate","Look through the old records."],["tv",808,469,"The stereo","Try the vintage stereo."],["pick",827,763,"A guitar pick","A little lucky find."],["lamp",1250,320,"The table lamp","A softer light."]]},
+ living:{n:"Living Room",f:0,d:"Come in. Sit down. Stay a while.",e:[["Front hall","foyer"],["Dining room","dining"],["Back porch","porch","outside"]],p:[["sofa",951,718,"The record crate","Look through the old records."],["tv",808,469,"Open the Music Room from the stereo","Try the chord bench. The Moments recordings aren’t published here.","music.html?from=living"],["pick",827,763,"A guitar pick","A little lucky find."],["lamp",1250,320,"The table lamp","A softer light."]]},
  hall:{n:"Main Hall",f:0,d:"A book-lined passage leads deeper into the house.",photo:"assets/house-plates/pexels-35695313.jpg",e:[["Front hall","foyer"],["Art studio","art"],["Stairs upstairs","landing","up"],["Basement stairs","basement","down"]]},
  dining:{n:"Dining Nook",f:0,d:"A table for dinner and original board games.",e:[["Living room","living"],["Kitchen","kitchen"],["Pantry","pantry"]],p:[["board",790,685,"The board game","This table is ready for the first original Studio LaDuke board game."]]},
  kitchen:{n:"Kitchen",f:0,d:"Rain on the glass. Something on the stove.",e:[["Dining nook","dining"],["Laundry","laundry"],["Back porch","porch","outside"]],p:[["cup",785,670,"Put the kettle on","A good evening for pasta and a movie."]]},
@@ -235,6 +236,16 @@ function draw(){
  let pos=r.e.length===1?[800]:r.e.length===2?[440,1150]:r.e.length===3?[300,805,1300]:[170,560,1035,1430];if(here==="coat")pos=[186];if(!["living","foyer","coat"].includes(here))pos=r.e.length===1?[800]:r.e.length===2?[420,1180]:r.e.length===3?[250,800,1350]:[170,560,1040,1430];
  r.e.forEach(function(d,i){const bounds=photographedExits[here]?.[d[1]];if(photographedExits[here]&&!bounds)return;let b=document.createElement("button");b.className="door";b.type="button";b.style.left=pos[i]+"px";if(bounds)placeOnPlate(b,bounds);b.dataset.way=d[2]||"";b.setAttribute("aria-label","Go to "+d[0]);b.innerHTML='<span class="doorface"></span><span class="plaque">'+escapeHtml(d[0])+'</span>';b.addEventListener("click",function(){go(d[1]);});doorBox.append(b);});
  (r.p||[]).forEach(function(p){let b=document.createElement("button");b.className="prop";b.type="button";b.style.left=p[1]+"px";b.style.top=p[2]+"px";if(here==="living"&&livingProps[p[0]])placeOnPlate(b,livingProps[p[0]]);b.setAttribute("aria-label",p[3]);b.innerHTML=propArt(p[0])+'<span class="hint">'+escapeHtml(p[3])+'</span>';b.addEventListener("click",function(){if(window.StudioHouseAdventure)window.StudioHouseAdventure.collect(here,p[0]);if(p[5]==="code"){code();return;}if(p[5]==="night"){document.body.classList.toggle("lights-out");if(window.StudioHouseDirector)window.StudioHouseDirector.activate(here,p,{plate:plate,toast:toast});return;}if(p[5]){go(p[5]);return;}if(window.StudioHouseDirector&&window.StudioHouseDirector.activate(here,p,{plate:plate,toast:toast}))return;if(window.StudioHouseV2&&window.StudioHouseV2.activate(here,p[0],{plate:plate,toast:toast}))return;detail(p[3],p[4],p[5]);});objectBox.append(b);});
+ if(here==="foyer"||here==="dining"){
+  const dining=here==="dining",print=document.createElement("a");
+  const bounds=dining?[132,170,188,222]:[467,262,135,139];
+  print.className="room-print";
+  print.href=dining?"gallery.html?from=dining&art=pickled-herring.webp":"gallery.html?from=foyer&art=650B0A6A-1B85-4665-82D7-95FF79C8761E.png";
+  print.setAttribute("aria-label",dining?"View Pickled Herring in the Gallery":"View Oh Buoy in the Gallery");
+  placeOnPlate(print,bounds);
+  print.addEventListener("focus",()=>{if(print.matches(":focus-visible"))setPan((800-bounds[0]-bounds[2]/2)*scale,true);});
+  objectBox.append(print);
+ }
  stopPan();resize();setPan(restoreView(here),true);makeMap();document.title=r.n+" · Studio LaDuke House";
 }
 function go(to,replace){if(/\.html/.test(to)){location.href=to;return;}if(!R[to]){toast("That door isn't ready.");return;}if(to==="vault"&&sessionStorage.getItem("laduke-movie-gauntlet-done")!=="1"){toast("The vault awaits the end of the movie maze.");return;}saveView();hideDetail(false);hideMap(false);here=to;document.body.classList.remove("lights-out");if(replace)history.replaceState({room:to},"","house.html?room="+to);else history.pushState({room:to},"","house.html?room="+to);draw();}
@@ -335,7 +346,8 @@ camera.addEventListener("click",function(e){if(suppress&&e.detail>0){suppress=fa
 window.addEventListener("resize",resize);
 window.addEventListener("popstate",function(){saveView();let q=new URLSearchParams(location.search).get("room");here=R[q]&&(q!=="vault"||sessionStorage.getItem("laduke-movie-gauntlet-done")==="1")?q:"escape";draw();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(!id("dialog").hidden)hideDetail(true);else if(!id("map").hidden)hideMap(true);return;}if(!id("dialog").hidden||!id("map").hidden||(window.StudioHouseAdventure&&window.StudioHouseAdventure.isOpen))return;if(e.key==="ArrowLeft"){e.preventDefault();setPan(pan+180);}if(e.key==="ArrowRight"){e.preventDefault();setPan(pan-180);}if(e.key.toLowerCase()==="m"&&!e.metaKey&&!e.ctrlKey)showMap();});
-const initial=new URLSearchParams(location.search).get("room");here=R[initial]&&(initial!=="vault"||sessionStorage.getItem("laduke-movie-gauntlet-done")==="1")?initial:"escape";if(!R[initial]||here!==initial)history.replaceState({room:here},"","house.html?room="+here);draw();
+const initialParams=new URLSearchParams(location.search);const initial=initialParams.get("room");here=R[initial]&&(initial!=="vault"||sessionStorage.getItem("laduke-movie-gauntlet-done")==="1")?initial:"escape";if(!R[initial]||here!==initial)history.replaceState({room:here},"","house.html?room="+here);draw();
+if(initialParams.get("view")==="print"&&(here==="foyer"||here==="dining"))setPan((800-(here==="foyer"?534.5:226))*scale,true);
 try{if(!sessionStorage.getItem("laduke-house-seen")){sessionStorage.setItem("laduke-house-seen","1");}}catch(e){}
 })();
 </script>

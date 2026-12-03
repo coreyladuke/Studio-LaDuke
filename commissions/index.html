@@ -14,8 +14,9 @@
   <meta property="og:image:alt" content="A handmade metal and timber workbench with switches and project folders">
   <link rel="stylesheet" href="station.css">
   <script type="module" src="station.mjs"></script>
+  <link rel="stylesheet" href="../assets/studio-finish.css?v=1">
 </head>
-<body>
+<body class="commission-scene">
   <header class="studio-nav">
     <a href="../index.html">Studio LaDuke</a>
     <nav aria-label="Around the studio">
@@ -120,15 +121,16 @@
           <button id="send" type="button" hidden>Send request</button>
           <button id="download" type="button">Download brief</button>
           <button id="edit" type="button" class="secondary">Edit brief</button>
+          <a class="return-front" href="../index.html">Back to the Front Room</a>
         </div>
         <p id="review-status" role="status"></p>
       </section>
 
       <section id="receipt" class="paper" aria-labelledby="receipt-title" hidden>
-        <h2 id="receipt-title" tabindex="-1">Mission received</h2>
-        <p>Your request has been saved for artist review. Keep this reference for your records.</p>
+        <h2 id="receipt-title" tabindex="-1">Brief received</h2>
+        <p>The studio confirmed receipt of your brief. Keep this reference for your records.</p>
         <p id="receipt-reference" class="reference"></p>
-        <p>Corey will review the project before confirming scope, price, or timing.</p>
+        <p>This confirmation is not a quote or a booking.</p>
       </section>
 
       <noscript><p class="paper">The interactive brief needs JavaScript. To prepare offline, note the type of project, how it will be used, size or format, references, timing, budget, and a reply email.</p></noscript>
