@@ -450,6 +450,48 @@ canvas:focus-visible,.power-meter:focus-visible{outline:2px solid #dfba76;outlin
 }
 </style>
   <link rel="stylesheet" href="assets/room-controls.css?v=1">
+<style>
+.pool-scene .page{
+  background:radial-gradient(ellipse at 50% 20%,#493724 0%,#1a1711 53%,#0c0b09 86%);
+}
+.pool-scene .game-shell::before{
+  content:"";position:absolute;z-index:0;pointer-events:none;inset:-2% 3% -2%;
+  background:radial-gradient(ellipse at 28% 44%,#e4ad6335 0,transparent 54%),
+  radial-gradient(ellipse at 56% 44%,#e5b97624 0,transparent 54%),
+  radial-gradient(ellipse at 81% 44%,#e4ad6332 0,transparent 54%);
+}
+.pool-scene .table-wrap canvas{box-shadow:0 3px 0 -1px #674e39,0 8px 0 -2px #312019,0 11px 0 -3px #1d1510,0 25px 32px #000d,0 0 45px #b28f5523}
+.pool-scene .table-wrap{--lens:1000px;--tilt:31deg}
+.pool-scene[data-angle="true"] .table-wrap canvas{transform:perspective(var(--lens)) rotateX(var(--tilt));transform-origin:50% 50%}
+.pool-lights{
+  display:none;position:absolute;z-index:1;pointer-events:none;left:23%;right:23%;top:-6px;height:28px;
+  justify-content:space-between;align-items:start;
+}
+.pool-lights span{
+  position:relative;width:45px;height:18px;clip-path:polygon(38% 0,62% 0,100% 94%,95% 100%,5% 100%,0 94%);
+  background:linear-gradient(91deg,#211d17,#6b5340 46%,#31241d 64%,#1b1611);
+  border-bottom:2px solid #ebc38c;
+}
+.pool-scene[data-angle="true"] .pool-lights{display:flex}
+.pool-scene .cue-choice{font:inherit;color:#efdab4;display:inline-flex;align-items:center;gap:.28rem;padding:.2rem}
+.pool-scene .cue-choice select{font:inherit;color:#efdab4;background:#22180f;border:1px solid #6a5034;padding:.27rem;min-height:35px;border-radius:.25rem}
+@media(max-width:700px) and (orientation:portrait){.pool-lights{top:-4px}.pool-lights span{width:34px;height:13px}}
+@media(orientation:landscape) and (max-height:650px){.pool-scene[data-angle="true"] .pool-lights{display:none}}
+
+.pool-scene .title{font-family:Georgia,serif;color:#f0d5a0;text-shadow:0 2px 6px #150b05}
+.pool-scene .topbar .room-sign,.pool-scene .rules .room-sign{
+ color:#ecd6ad;border-radius:24px;border:1px solid #826446;
+ background:#2c2017;box-shadow:inset 0 1px #a27a5140,0 2px 6px #080604b0;
+ font-family:Georgia,serif;text-shadow:0 1px #130c07;
+}
+.pool-scene .topbar .room-sign:focus-visible,.pool-scene .rules .room-sign:focus-visible{
+ outline:2px solid #f4d69d;outline-offset:2px;
+}
+.pool-scene .pool-audio-settings{display:flex;flex-wrap:wrap;align-items:center;gap:1em;margin:1rem 0;font-size:.85rem}
+.pool-scene .pool-audio-settings label{display:inline-flex;align-items:center;gap:.45rem;min-height:44px}
+.pool-scene .pool-audio-settings a{color:inherit;text-underline-offset:.18em}
+.pool-scene #aimButton[aria-pressed=true]{color:#ffebbf;text-decoration:underline;text-underline-offset:.24em}
+</style>
 </head>
 <body class="studio-room pool-scene">
 <div class="page" id="poolGame">
@@ -479,6 +521,7 @@ canvas:focus-visible,.power-meter:focus-visible{outline:2px solid #dfba76;outlin
     </div>
 
     <div class="table-wrap">
+      <div class="pool-lights" aria-hidden="true"><span></span><span></span><span></span></div>
       <canvas id="table" width="1200" height="624" tabindex="0" aria-label="Eight-ball table. Drag to aim, or use the left and right arrow keys. Hold Shift for fine adjustments."></canvas>
     </div>
   </div>
@@ -492,7 +535,11 @@ canvas:focus-visible,.power-meter:focus-visible{outline:2px solid #dfba76;outlin
     <div class="center-controls">
       <button class="small-btn" id="newGame" type="button">New rack</button>
       <button class="small-btn" id="soloPractice" type="button">Solo practice</button>
-      <button class="small-btn" id="musicButton" type="button" aria-pressed="false">Music</button>
+      <button class="small-btn" id="aimButton" type="button" aria-label="Aim guide" aria-pressed="true">Aim guide</button>
+      <button class="small-btn" id="angleButton" type="button" aria-pressed="false">Table angle</button>
+      <label class="cue-choice">Cue <select id="cueChoice"><option value="maple">Maple</option><option value="walnut">Walnut</option><option value="ebony">Ebony</option></select></label>
+      <button class="small-btn" id="ambienceButton" type="button" aria-pressed="false">Room sound</button>
+      <button class="small-btn" id="musicButton" type="button" aria-pressed="false" aria-label="Jukebox, guest track">Jukebox</button>
     </div>
 
     <div class="player" id="player1">
@@ -514,6 +561,7 @@ canvas:focus-visible,.power-meter:focus-visible{outline:2px solid #dfba76;outlin
       <li>Pocketing the 8 early, or scratching while pocketing it, loses the rack.</li>
     </ul>
     <p><strong>Controls:</strong> drag around the cue ball to rotate the aim. Lift your finger and resume from another spot without losing your angle. Pull the left power meter downward and release to shoot.</p>
+    <div class="pool-audio-settings"><label><input id="tableSound" type="checkbox" checked> Table sounds</label><a href="assets/pool/credits.txt">Sound credits</a></div>
     <button class="rules-close room-sign" id="rulesClose" type="button">Back to the table</button>
   </div>
 </dialog>
@@ -525,6 +573,7 @@ canvas:focus-visible,.power-meter:focus-visible{outline:2px solid #dfba76;outlin
   loop
 ></audio>
 
+<audio id="roomAmbience" src="assets/pool/room-murmur.mp3" preload="none" loop></audio>
 <script>
 "use strict";
 (() => {
@@ -547,7 +596,26 @@ const pEls=[document.getElementById("player0"),document.getElementById("player1"
 const gEls=[document.getElementById("group0"),document.getElementById("group1")];
 const rulesPanel=document.getElementById("rulesPanel");
 const bgMusic=document.getElementById("backgroundMusic");
+const tableSound=document.getElementById("tableSound");
+try{tableSound.checked=localStorage.getItem("studio-pool-table-sound")!=="off";}catch{}
+tableSound.addEventListener("change",()=>{
+  try{localStorage.setItem("studio-pool-table-sound",tableSound.checked?"on":"off");}catch{}
+});
 const musicButton=document.getElementById("musicButton");
+const aimButton=document.getElementById("aimButton");
+const angleButton=document.getElementById("angleButton");
+const cueChoice=document.getElementById("cueChoice");
+const ambienceButton=document.getElementById("ambienceButton");
+const ambience=document.getElementById("roomAmbience");
+const tableWrap=canvas.closest(".table-wrap");
+const tilt=31*Math.PI/180;
+let angled=false, lens=1000;
+const cueFinishes={maple:["#ead6a9","#cfa468","#865222","#442417"],
+  walnut:["#e5c899","#ab845b","#573226","#291212"],ebony:["#d6be92","#a1825d","#332b28","#140f13"]};
+const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");
+let showGuide=true;
+let stroke=null;
+let pocketDrops=[];
 
 const W=1200;
 const H=624;
@@ -565,7 +633,13 @@ const pocketCaptureR=29.0;
 const pocketMouth=23;
 const physicsTick=1000/120;
 
-const friction=0.987;
+// Per 60 Hz equivalent frame: a small rolling loss keeps slow rolls from
+// coasting forever, and a speed-proportional loss tames the full break.
+const friction=0.994;
+const rollLoss=0.064;
+const cushionBounce=0.78;
+const cushionSlide=0.965;
+const ballBounce=0.94;
 const stopSpeed=0.10;
 const maxShot=16.0;
 
@@ -623,22 +697,33 @@ const practiceShots=[
 let audioCtx=null;
 let noiseBuffer=null;
 let lastClackAt=0;
+let clackSample=null;
+let clackLoad=null;
 
-/* One tiny felt texture tile, generated once instead of redrawn every frame. */
+/* Worsted cloth: a deterministic micro-weave, cached with the table. */
 const feltTile=document.createElement("canvas");
-feltTile.width=96;
-feltTile.height=96;
+feltTile.width=128;
+feltTile.height=128;
 const feltCtx=feltTile.getContext("2d");
-feltCtx.fillStyle="#21614b";
-feltCtx.fillRect(0,0,96,96);
-for(let i=0;i<900;i++){
-  const a=Math.random()*.065+.012;
-  const light=Math.random()>.5 ? 255 : 0;
-  feltCtx.fillStyle=`rgba(${light},${light},${light},${a})`;
-  const x=Math.random()*96;
-  const y=Math.random()*96;
-  feltCtx.fillRect(x,y,Math.random()*1.4+.25,Math.random()*1.2+.2);
+const wool=feltCtx.createImageData(128,128);
+let stitchSeed=3019;
+function stitch(){
+  stitchSeed=(Math.imul(stitchSeed,1664525)+1013904223)>>>0;
+  return stitchSeed/4294967296;
 }
+for(let y=0;y<128;y++){
+  for(let x=0;x<128;x++){
+    const d=(y*128+x)*4;
+    const fiber=(stitch()-.5)*16+Math.sin(Math.PI*(x*.5+y*.25))*3
+      +Math.sin(Math.PI*(y*.5-x*.25))*2.5;
+    wool.data[d]=37+fiber;
+    wool.data[d+1]=79+fiber;
+    wool.data[d+2]=58+fiber*.85;
+    wool.data[d+3]=255;
+  }
+}
+feltCtx.putImageData(wool,0,0);
+const railWood=new Image();
 const feltPattern=ctx.createPattern(feltTile,"repeat");
 
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
@@ -687,6 +772,8 @@ function updateHud(){
 
 function resetRack(){
   practice=null;
+  stroke=null;
+  pocketDrops=[];
   balls=[];
   physicsTime=0;
   current=0;
@@ -721,6 +808,8 @@ function resetRack(){
 }
 
 function startPracticeShot(){
+  stroke=null;
+  pocketDrops=[];
   const layout=practiceShots[practice.attempt];
   const targetPocket=pockets[layout.pocket];
   const angle=Math.atan2(targetPocket.y-layout.target[1],targetPocket.x-layout.target[0]);
@@ -738,11 +827,19 @@ function startPracticeShot(){
 }
 
 function localPoint(e){
-  const r=canvas.getBoundingClientRect();
-  return {
-    x:(e.clientX-r.left)*W/r.width,
-    y:(e.clientY-r.top)*H/r.height
-  };
+  if(!angled){
+    const r=canvas.getBoundingClientRect();
+    return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};
+  }
+  // Invert the same perspective used by CSS before aiming or placing the cue ball.
+  const wrap=tableWrap.getBoundingClientRect();
+  const cw=canvas.clientWidth,ch=canvas.clientHeight;
+  const px=e.clientX-(wrap.left+wrap.width/2);
+  const py=e.clientY-(wrap.top+wrap.height/2);
+  const k=Math.sin(tilt)/lens;
+  const y=py/(Math.cos(tilt)+py*k);
+  const x=px*(1-y*k);
+  return {x:(x/cw+.5)*W,y:(y/ch+.5)*H};
 }
 
 function legalCueSpot(x,y){
@@ -764,6 +861,7 @@ function legalCueSpot(x,y){
 /* ---------- AUDIO ---------- */
 
 function ensureAudio(){
+  if(!tableSound.checked) return;
   if(!audioCtx){
     const AC=window.AudioContext||window.webkitAudioContext;
     if(AC){
@@ -775,6 +873,12 @@ function ensureAudio(){
       }
     }
   }
+  if(audioCtx&&!clackLoad){
+    clackLoad=fetch("assets/pool/ball-clack.mp3")
+      .then(r=>{if(!r.ok) throw Error("Impact sample unavailable");return r.arrayBuffer();})
+      .then(data=>audioCtx.decodeAudioData(data)).then(buffer=>{clackSample=buffer;})
+      .catch(()=>{});
+  }
   if(audioCtx&&audioCtx.state==="suspended"){
     audioCtx.resume().catch(()=>{});
   }
@@ -782,9 +886,18 @@ function ensureAudio(){
 }
 
 function playClick(kind,strength=.5){
-  if(!audioCtx) return;
+  if(!tableSound.checked||!audioCtx) return;
 
   const now=audioCtx.currentTime;
+  if(clackSample&&(kind==="cue"||kind==="ball")){
+    const sample=audioCtx.createBufferSource(), level=audioCtx.createGain();
+    sample.buffer=clackSample;
+    sample.playbackRate.value=(kind==="cue"?1.12:.98)+(Math.random()-.5)*.09;
+    level.gain.value=(kind==="cue"?.56:.37)*(.12+.88*Math.pow(strength,.58));
+    sample.connect(level).connect(audioCtx.destination);
+    sample.start(now);
+    return;
+  }
   const gain=audioCtx.createGain();
   const osc=audioCtx.createOscillator();
 
@@ -971,21 +1084,27 @@ function shoot(p){
     wasBreak:breakShot
   };
 
-  const speed=2.2+p*maxShot;
-  c.vx=Math.cos(aimAngle)*speed;
-  c.vy=Math.sin(aimAngle)*speed;
-
-  playClick("cue",p);
-
-  physicsTime=0;
+  // Fine power at the low end; the break still has the original reach.
+  const speed=.65+Math.pow(p,1.17)*(maxShot+1.45);
+  stroke={x:c.x,y:c.y,angle:aimAngle,speed,p,time:performance.now(),impact:false};
   ballsMoving=true;
+  physicsTime=0;
+  if(reducedMotion.matches) strikeCue(stroke,c);
   updatePower(0);
   setStatus(practice?"Practice shot…":`${playerName(current)} shoots…`);
 }
 
-function pocketBall(b){
+function strikeCue(hit,c){
+  hit.impact=true;
+  c.vx=Math.cos(hit.angle)*hit.speed;
+  c.vy=Math.sin(hit.angle)*hit.speed;
+  playClick("cue",hit.p);
+}
+
+function pocketBall(b,pocket){
   if(b.pocketed) return;
   b.pocketed=true;
+  if(!reducedMotion.matches) pocketDrops.push({x:b.x,y:b.y,tx:pocket.x,ty:pocket.y,n:b.n,time:performance.now()});
   b.vx=0;
   b.vy=0;
 
@@ -1018,29 +1137,29 @@ function resolveWalls(b){
   if(b.x-R<left && !isSidePocketMouth(b.y)){
     strength=Math.max(strength,Math.abs(b.vx));
     b.x=left+R;
-    if(b.vx<0) b.vx*=-.91;
+    if(b.vx<0){b.vx*=-cushionBounce;b.vy*=cushionSlide;}
     hit=true;
   }
   if(b.x+R>right && !isSidePocketMouth(b.y)){
     strength=Math.max(strength,Math.abs(b.vx));
     b.x=right-R;
-    if(b.vx>0) b.vx*=-.91;
+    if(b.vx>0){b.vx*=-cushionBounce;b.vy*=cushionSlide;}
     hit=true;
   }
   if(b.y-R<top && !isTopBottomPocketMouth(b.x)){
     strength=Math.max(strength,Math.abs(b.vy));
     b.y=top+R;
-    if(b.vy<0) b.vy*=-.91;
+    if(b.vy<0){b.vy*=-cushionBounce;b.vx*=cushionSlide;}
     hit=true;
   }
   if(b.y+R>bottom && !isTopBottomPocketMouth(b.x)){
     strength=Math.max(strength,Math.abs(b.vy));
     b.y=bottom-R;
-    if(b.vy>0) b.vy*=-.91;
+    if(b.vy>0){b.vy*=-cushionBounce;b.vx*=cushionSlide;}
     hit=true;
   }
 
-  if(hit){
+  if(hit&&strength>.06){
     playClick("rail",clamp(strength/10,0,1));
     if(shot&&shot.firstHit!==null) shot.railAfterContact=true;
   }
@@ -1069,7 +1188,7 @@ function resolveBallCollision(a,b){
 
   if(sep>0) return;
 
-  const impulse=-sep*.985;
+  const impulse=-sep*(1+ballBounce)/2;
 
   a.vx-=impulse*nx;
   a.vy-=impulse*ny;
@@ -1111,7 +1230,7 @@ function capturePocket(b,x,y){
     const px=x+dx*along-pocket.x;
     const py=y+dy*along-pocket.y;
     if(px*px+py*py<=pocketCaptureR*pocketCaptureR){
-      pocketBall(b);
+      pocketBall(b,pocket);
       return true;
     }
   }
@@ -1132,12 +1251,11 @@ function physicsStep(dt){
     if(capturePocket(b,x,y)) continue;
     resolveWalls(b);
     rollBall(b,b.x-x,b.y-y);
-    b.vx*=drag;
-    b.vy*=drag;
-    if(Math.hypot(b.vx,b.vy)<stopSpeed){
-      b.vx=0;
-      b.vy=0;
-    }
+    const speed=Math.hypot(b.vx,b.vy);
+    const rolled=Math.max(0,speed*drag-rollLoss*scale);
+    const keep=rolled>=stopSpeed&&speed>0?rolled/speed:0;
+    b.vx*=keep;
+    b.vy*=keep;
   }
 
   for(let pass=0;pass<2;pass++){
@@ -1291,87 +1409,121 @@ function roundRect(x,y,w,h,r){
   ctx.roundRect(x,y,w,h,r);
 }
 
-function drawWood(){
-  const outer=ctx.createLinearGradient(0,0,W,H);
-  outer.addColorStop(0,"#8a5032");
-  outer.addColorStop(.29,"#47251a");
-  outer.addColorStop(.6,"#64371f");
-  outer.addColorStop(1,"#301912");
-  ctx.fillStyle=outer;
-  roundRect(7,7,W-14,H-14,30);
-  ctx.fill();
-
+function railPanel(x,y,w,h,end){
   ctx.save();
-  roundRect(13,13,W-26,H-26,25);
-  ctx.clip();
-
-  for(let i=0;i<215;i++){
-    const y=8+i*2.9;
-    const drift=Math.sin(i*.32)*8;
-    const shade=i%4 ? "35,13,6" : "238,153,82";
-    ctx.strokeStyle=`rgba(${shade},${.095+(i%5)*.035})`;
-    ctx.lineWidth=i%3===0?.65:1.25;
+  ctx.translate(x+w/2,y+h/2);
+  if(end) ctx.rotate(Math.PI/2);
+  const u=end?h:w,v=end?w:h;
+  const wood=ctx.createLinearGradient(0,-v/2,0,v/2);
+  wood.addColorStop(0,"#372016");
+  wood.addColorStop(.14,"#6e4936");
+  wood.addColorStop(.36,"#53362a");
+  wood.addColorStop(.87,"#302019");
+  wood.addColorStop(1,"#1e130e");
+  ctx.fillStyle=wood;
+  ctx.fillRect(-u/2,-v/2,u,v);
+  if(railWood.complete&&railWood.naturalWidth){
+    ctx.globalCompositeOperation="soft-light";
+    ctx.globalAlpha=.66;
+    ctx.drawImage(railWood,29,64,429,106,-u/2,-v/2,u,v);
+    ctx.globalAlpha=1;
+    ctx.globalCompositeOperation="source-over";
+  }
+  // Uneven finish on the individual rail, parallel to the wood grain.
+  for(let i=0;i<30;i++){
+    const y=-v/2+v*(i/30);
+    ctx.strokeStyle=i%3?"#170c0929":"#d2a47d33";
+    ctx.lineWidth=i%5===0?1.4:.65;
     ctx.beginPath();
-    ctx.moveTo(18,y);
-    ctx.bezierCurveTo(W*.29,y+drift,W*.66,y-drift,W-18,y+2);
+    ctx.moveTo(-u/2,y);
+    ctx.bezierCurveTo(-u*.15,y+Math.sin(i*.52)*3,u*.14,y+Math.cos(i*.37)*2,u/2,y);
     ctx.stroke();
   }
   ctx.restore();
+}
 
-  ctx.strokeStyle="rgba(249,186,119,.47)";
+function drawWood(){
+  // The hard cabinet and six timber rails, not a single painted rectangle.
+  ctx.fillStyle="#17110d";
+  roundRect(4,5,W-8,H-10,26);
+  ctx.fill();
+  ctx.save();
+  roundRect(11,11,W-22,H-22,19);
+  ctx.clip();
+  for(const x of [8,W/2]) {
+    railPanel(x,9,W/2-8,53,false);
+    railPanel(x,H-62,W/2-8,53,false);
+  }
+  for(const x of [9,W-62]) railPanel(x,44,53,H-88,true);
+  ctx.restore();
+
+  ctx.strokeStyle="#291a13";
+  ctx.lineWidth=6;
+  roundRect(12,12,W-24,H-24,18);ctx.stroke();
+  ctx.strokeStyle="#a37b5f8c";
+  ctx.lineWidth=1.5;
+  roundRect(13,13,W-26,H-26,17);ctx.stroke();
+  ctx.strokeStyle="#4a3021";
   ctx.lineWidth=2;
-  roundRect(10,10,W-20,H-20,27);
-  ctx.stroke();
-  ctx.strokeStyle="rgba(35,15,6,.75)";
-  ctx.lineWidth=3;
-  roundRect(16,16,W-32,H-32,23);
-  ctx.stroke();
+  roundRect(19,19,W-38,H-38,15);ctx.stroke();
 }
 
 function drawPocket(p){
   ctx.save();
+  const corner=p.kind==="corner";
+  const topSide=p.y<H/2;
+  const leftSide=p.x<W/2;
+  ctx.translate(p.x,p.y);
+  if(corner){
+    ctx.rotate((topSide?(leftSide?135:225):(leftSide?45:-45))*Math.PI/180);
+  }else if(topSide){
+    ctx.rotate(Math.PI);
+  }
 
-  const shadow=ctx.createRadialGradient(
-    p.x-4,p.y-5,3,
-    p.x,p.y,pocketVisualR+10
-  );
-  shadow.addColorStop(0,"#000");
-  shadow.addColorStop(.63,"#050505");
-  shadow.addColorStop(.76,"#17110d");
-  shadow.addColorStop(1,"rgba(0,0,0,0)");
-
-  ctx.fillStyle=shadow;
+  // Offset pocket cap follows the rail; the darker well meets the playing bed.
   ctx.beginPath();
-  ctx.arc(p.x,p.y,pocketVisualR+10,0,Math.PI*2);
-  ctx.fill();
+  ctx.moveTo(-37,-3);
+  ctx.bezierCurveTo(-35,16,-30,30,-20,39);
+  ctx.quadraticCurveTo(0,47,20,39);
+  ctx.bezierCurveTo(30,30,35,16,37,-3);
+  ctx.quadraticCurveTo(0,-25,-37,-3);
+  const leather=ctx.createLinearGradient(0,-13,0,43);
+  leather.addColorStop(0,"#211713");
+  leather.addColorStop(.53,"#3d2b24");
+  leather.addColorStop(.80,"#291d18");
+  leather.addColorStop(1,"#130d0a");
+  ctx.fillStyle=leather;ctx.fill();
+  ctx.strokeStyle="#120c09";ctx.lineWidth=2.6;ctx.stroke();
 
-  const well=ctx.createRadialGradient(p.x-6,p.y+8,3,p.x,p.y,pocketVisualR);
-  well.addColorStop(0,"#1e1610");
-  well.addColorStop(.73,"#0b0806");
-  well.addColorStop(1,"#030201");
-  ctx.fillStyle=well;
+  // Hand-sewn seam follows the leather rim rather than tracing a perfect ring.
   ctx.beginPath();
-  ctx.arc(p.x,p.y,pocketVisualR,0,Math.PI*2);
-  ctx.fill();
+  ctx.moveTo(-33,9);
+  ctx.bezierCurveTo(-32,19,-25,31,-17,34);
+  ctx.quadraticCurveTo(0,41,17,34);
+  ctx.bezierCurveTo(25,31,32,19,33,9);
+  ctx.setLineDash([2.2,3.4]);
+  ctx.strokeStyle="#b28a6d97";ctx.lineWidth=1.3;ctx.stroke();
+  ctx.setLineDash([]);
 
-  ctx.strokeStyle="rgba(36,20,13,.98)";
-  ctx.lineWidth=4;
+  const well=ctx.createRadialGradient(0,10,2,0,0,pocketVisualR+4);
+  well.addColorStop(0,"#18100e");
+  well.addColorStop(.64,"#0c0908");
+  well.addColorStop(1,"#020201");
   ctx.beginPath();
-  ctx.arc(p.x,p.y,pocketVisualR+2,0,Math.PI*2);
-  ctx.stroke();
-  ctx.strokeStyle="rgba(209,139,75,.50)";
-  ctx.lineWidth=1.6;
-  ctx.beginPath();
-  ctx.arc(p.x,p.y,pocketVisualR+5,Math.PI*1.05,Math.PI*1.79);
-  ctx.stroke();
-
+  ctx.moveTo(-27,-4);
+  ctx.bezierCurveTo(-23,-21,-13,-28,0,-28);
+  ctx.bezierCurveTo(13,-28,23,-21,27,-4);
+  ctx.bezierCurveTo(31,8,17,25,0,28);
+  ctx.bezierCurveTo(-17,25,-31,8,-27,-4);
+  ctx.closePath();
+  ctx.fillStyle=well;ctx.fill();
+  ctx.strokeStyle="#100908";ctx.lineWidth=2.2;ctx.stroke();
+  ctx.beginPath();ctx.moveTo(-24,-11);ctx.quadraticCurveTo(0,-42,24,-11);
+  ctx.strokeStyle="#9e72524f";ctx.lineWidth=1.65;ctx.stroke();
   ctx.restore();
 }
 
 function drawDiamonds(){
-  const sightColor="rgba(235,215,168,.68)";
-  ctx.fillStyle=sightColor;
-
   const longCount=7;
   for(let i=1;i<=longCount;i++){
     const x=left+(right-left)*(i/(longCount+1));
@@ -1390,11 +1542,15 @@ function drawDiamonds(){
 function drawDiamond(x,y,s){
   ctx.save();
   ctx.translate(x,y);
-  ctx.rotate(Math.PI/4);
-  ctx.strokeStyle="#392216";
-  ctx.lineWidth=2;
-  ctx.strokeRect(-s,-s,s*2,s*2);
-  ctx.fillRect(-s,-s,s*2,s*2);
+  ctx.beginPath();
+  ctx.moveTo(-s*1.34,0);ctx.lineTo(0,-s*.78);
+  ctx.lineTo(s*1.34,0);ctx.lineTo(0,s*.78);ctx.closePath();
+  const pearl=ctx.createLinearGradient(0,-s,0,s);
+  pearl.addColorStop(0,"#f4e6c9");
+  pearl.addColorStop(.45,"#c7ba9f");
+  pearl.addColorStop(1,"#8a7e67");
+  ctx.fillStyle=pearl;ctx.fill();
+  ctx.strokeStyle="#20120f";ctx.lineWidth=1.35;ctx.stroke();
   ctx.restore();
 }
 
@@ -1407,7 +1563,7 @@ function drawTable(){
   roundRect(left-20,top-20,right-left+40,bottom-top+40,11);
   ctx.fill();
 
-  ctx.fillStyle=feltPattern||"#21614b";
+  ctx.fillStyle=feltPattern||"#254f3a";
   ctx.fillRect(left,top,right-left,bottom-top);
 
   /* Gentle vignette over the felt. */
@@ -1415,11 +1571,20 @@ function drawTable(){
     W*.51,H*.40,54,
     W/2,H/2,W*.53
   );
-  feltShade.addColorStop(0,"rgba(242,238,201,.13)");
-  feltShade.addColorStop(.56,"rgba(0,0,0,.025)");
-  feltShade.addColorStop(1,"rgba(2,13,11,.34)");
+  feltShade.addColorStop(0,"rgba(238,227,193,.19)");
+  feltShade.addColorStop(.56,"rgba(0,0,0,.045)");
+  feltShade.addColorStop(1,"rgba(3,12,9,.40)");
   ctx.fillStyle=feltShade;
   ctx.fillRect(left,top,right-left,bottom-top);
+
+  // Contact shade under the cushion nose: fixed in table coordinates.
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(left,top,right-left,bottom-top);ctx.clip();
+  ctx.shadowColor="#101910b0";ctx.shadowBlur=13;
+  ctx.strokeStyle="#172219";ctx.lineWidth=4;
+  ctx.strokeRect(left-3,top-3,right-left+6,bottom-top+6);
+  ctx.restore();
 
   // Each rubber cushion has its own beveled face and cut ends at the pocket jaws.
   for(const y of [top,bottom]){
@@ -1453,9 +1618,9 @@ function drawCushion(ax,ay,bx,by,nx,ny){
   const ty=horizontal ? 0 : 1;
   const slope=ctx.createLinearGradient(ax+nx*depth,ay+ny*depth,ax,ay);
   slope.addColorStop(0,"#132d21");
-  slope.addColorStop(.29,"#30765a");
-  slope.addColorStop(.76,"#20533e");
-  slope.addColorStop(1,"#0c2d22");
+  slope.addColorStop(.29,"#4b775d");
+  slope.addColorStop(.76,"#31533d");
+  slope.addColorStop(1,"#203e2b");
   ctx.fillStyle=slope;
   ctx.beginPath();
   ctx.moveTo(ax+tx*23+nx*depth,ay+ty*23+ny*depth);
@@ -1630,6 +1795,7 @@ function drawAim(){
 
   ctx.save();
 
+  if(showGuide){
   ctx.setLineDash([5,8]);
   ctx.strokeStyle="rgba(255,246,220,.74)";
   ctx.lineWidth=2.3;
@@ -1658,8 +1824,14 @@ function drawAim(){
     }
   }
 
-  /* Cue is behind the cue ball, exactly where the player's finger lives. */
-  const cueBack=R+22+power*76;
+  }
+
+  paintCue(c.x,c.y,dx,dy,R+14+power*68);
+  ctx.restore();
+}
+
+function paintCue(x,y,dx,dy,cueBack){
+  const c={x,y};
   const cueLen=250;
 
   const cueGrad=ctx.createLinearGradient(
@@ -1668,10 +1840,8 @@ function drawAim(){
     c.x-dx*(cueBack+cueLen),
     c.y-dy*(cueBack+cueLen)
   );
-  cueGrad.addColorStop(0,"#e8d7ad");
-  cueGrad.addColorStop(.15,"#d3b076");
-  cueGrad.addColorStop(.72,"#9a6134");
-  cueGrad.addColorStop(1,"#4f2c1d");
+  const wood=cueFinishes[cueChoice.value]||cueFinishes.maple;
+  [0,.15,.72,1].forEach((offset,i)=>cueGrad.addColorStop(offset,wood[i]));
 
   ctx.strokeStyle="rgba(0,0,0,.48)";
   ctx.lineWidth=10;
@@ -1703,7 +1873,6 @@ function drawAim(){
   ctx.lineTo(c.x-dx*(cueBack+3),c.y-dy*(cueBack+3));
   ctx.stroke();
 
-  ctx.restore();
 }
 
 function drawBallInHandGhost(){
@@ -1724,22 +1893,54 @@ function drawBallInHandGhost(){
 function draw(){
   ctx.drawImage(tableSurface,0,0);
   for(const b of balls) drawBall(b);
+  const now=performance.now();
+  pocketDrops=pocketDrops.filter(drop=>now-drop.time<205);
+  for(const drop of pocketDrops){
+    const t=clamp((now-drop.time)/205,0,1);
+    const along=1-Math.pow(1-t,3);
+    ctx.save();
+    ctx.translate(drop.x+(drop.tx-drop.x)*along,drop.y+(drop.ty-drop.y)*along);
+    ctx.scale(1-t*.82,1-t*.82);
+    ctx.globalAlpha=1-t*t;
+    const shade=ctx.createRadialGradient(-R*.22,-R*.27,1,0,0,R);
+    shade.addColorStop(0,isStripe(drop.n)?"#e7dfc8":colors[drop.n]);
+    shade.addColorStop(.66,colors[drop.n]);
+    shade.addColorStop(1,"#100e0c");
+    ctx.fillStyle=shade;
+    ctx.beginPath();ctx.arc(0,0,R,0,Math.PI*2);ctx.fill();
+    ctx.restore();
+  }
   drawAim();
+  if(stroke&&!reducedMotion.matches){
+    const ms=now-stroke.time;
+    const t=clamp(ms/120,0,1);
+    const back=ms<120?R+(14+stroke.p*68)*(1-t*t):R-Math.min(7,(ms-120)*.11);
+    ctx.save();
+    ctx.globalAlpha=1-clamp((ms-145)/120,0,1);
+    paintCue(stroke.x,stroke.y,Math.cos(stroke.angle),Math.sin(stroke.angle),back);
+    ctx.restore();
+  }
   drawBallInHandGhost();
 }
 
 function loop(now){
   // Catch up after a slow render without simulating a long background pause.
-  const dt=clamp(now-lastTime,0,500);
+  const dt=clamp(now-lastTime,0,55);
   lastTime=now;
-  if(ballsMoving){
+  const needsPaint=ballsMoving||stroke||pocketDrops.length;
+  if(stroke&&!stroke.impact&&now-stroke.time>=120) {
+    strikeCue(stroke,cue());
+    physicsTime=0;
+  }
+  if(stroke&&stroke.impact&&(reducedMotion.matches||now-stroke.time>=265)) stroke=null;
+  if(ballsMoving&&(!stroke||stroke.impact)){
     physicsTime+=dt;
     while(ballsMoving&&physicsTime>=physicsTick){
       physicsTime-=physicsTick;
       physicsStep(physicsTick);
     }
-    draw();
   }
+  if(needsPaint) draw();
   requestAnimationFrame(loop);
 }
 
@@ -1796,6 +1997,32 @@ document.getElementById("soloPractice").addEventListener("click",()=>{
   startPracticeShot();
 });
 
+aimButton.addEventListener("click",()=>{
+  showGuide=!showGuide;
+  aimButton.setAttribute("aria-pressed",String(showGuide));
+  draw();
+});
+function syncLens(){
+  lens=Math.max(560,canvas.clientWidth*1.24);
+  tableWrap.style.setProperty("--lens",lens+"px");
+}
+syncLens();
+window.addEventListener("resize",syncLens);
+angleButton.addEventListener("click",()=>{
+  if(canvasPointer!==null||meterDrag)return;
+  angled=!angled;syncLens();
+  document.body.dataset.angle=String(angled);
+  angleButton.setAttribute("aria-pressed",String(angled));
+});
+cueChoice.addEventListener("change",draw);
+ambience.volume=.12;
+const ambienceState=()=>ambienceButton.setAttribute("aria-pressed",String(!ambience.paused));
+ambience.addEventListener("playing",ambienceState);
+ambience.addEventListener("pause",ambienceState);
+ambienceButton.addEventListener("click",()=>{
+  if(ambience.paused) ambience.play().catch(ambienceState);
+  else ambience.pause();
+});
 bgMusic.volume=.085;
 bgMusic.addEventListener("play",()=>musicButton.setAttribute("aria-pressed","true"));
 function resetMusicButton(){
@@ -1821,8 +2048,14 @@ rulesPanel.addEventListener("click",e=>{
   if(e.target===rulesPanel) rulesPanel.close();
 });
 
-drawTable();
-tableSurface.getContext("2d").drawImage(canvas,0,0);
+function cacheTable(){
+  drawTable();
+  tableSurface.getContext("2d").clearRect(0,0,W,H);
+  tableSurface.getContext("2d").drawImage(canvas,0,0);
+}
+cacheTable();
+railWood.addEventListener("load",cacheTable,{once:true});
+railWood.src="assets/pbr/wood-floor-diff.webp";
 if(window.location&&new URLSearchParams(window.location.search).get("from")==="arcade"){
   const back=document.getElementById("poolBack");
   back.href="mcbrides.html";
