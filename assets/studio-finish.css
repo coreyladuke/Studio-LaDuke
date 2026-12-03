@@ -321,3 +321,86 @@ body.directed-house #map .house3d-map-door strong { font-family: var(--studio-le
   outline: 2px solid #f4d19c;
   box-shadow: inset 0 0 14px #f8d09840;
 }
+
+/* A rehearsal notebook on the bench, rather than two dashboard cards. */
+.music-scene .top :is(.brand,nav),
+.music-scene .hero > div > a {
+  font-family: var(--studio-lettered);
+  font-weight: 600;
+}
+.music-scene .hero > div > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: .32em;
+  text-decoration-color: #d5aa79;
+}
+.music-scene .rehearsal {
+  --notebook-paper: #ede0cf;
+  gap: 0;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  align-items: stretch;
+  border: 1px solid #745043;
+  border-radius: 18px 18px 23px 23px / 12px 12px 21px 21px;
+  background: #492f28 url("cartridge-shelf-wood.webp") center / 380px auto;
+  padding: 7px 8px 10px;
+  box-shadow: 0 5px 0 #261811, 0 16px 30px #060301a0;
+}
+.music-scene .rehearsal .panel {
+  min-width: 0;
+  border: 0;
+  border-radius: 12px 3px 5px 13px / 9px 3px 5px 16px;
+  background: linear-gradient(90deg,#fbecdc50 0 77%,#946c4930 96%,#583f3455),
+              var(--notebook-paper) url("notice-paper.webp") center / 490px auto;
+  box-shadow: inset 0 -2px #a3846b, inset 0 -4px #f8edde;
+  color: #35281f;
+}
+.music-scene .rehearsal .panel + .panel {
+  border-radius: 3px 12px 13px 5px / 3px 9px 16px 5px;
+  background-image: linear-gradient(90deg,#583f344f,#946c491c 7%,#fbecdc55 30%), url("notice-paper.webp");
+}
+.music-scene .panel :is(p,.small) { color: #594034 !important; }
+.music-scene .panel label {
+  padding-bottom: .2rem;
+  border-bottom: 1px solid #876b55a8;
+  font: 600 .96rem/1.4 var(--studio-lettered);
+  letter-spacing: .025em;
+  text-transform: none;
+  color: #593e30;
+}
+.music-scene .controls .pitch {
+  min-width: min(122px,44%);
+  color: #593e30;
+  font: 600 .94rem/1.2 var(--studio-lettered);
+}
+.music-scene .panel textarea {
+  background: repeating-linear-gradient(transparent 0 calc(1.55em - 1px), #8e6b5340 calc(1.55em - 1px) 1.55em),#fffaf080;
+  background-position: 0 12px;
+  color: #37291f;
+  border: 1px solid #987456;
+  border-radius: 4px;
+  box-shadow: inset 0 2px 4px #825f3426;
+}
+.music-scene .panel textarea[readonly] { color: #593229; }
+.music-scene .panel .action { min-height: 44px; }
+.music-scene .panel :is(button,textarea):focus-visible { outline-color: #603423; }
+body.directed-house #dialog {
+  background: linear-gradient(#fae6cb59,#d4b29432),var(--studio-paper);
+  border-radius: 19px 4px 22px 6px;
+}
+body.directed-house #dialog :is(.buttons button,#codeForm button) {
+  min-height: 44px;
+  border: 1px solid var(--studio-rim);
+  border-radius: 48% / 31%;
+  background: var(--studio-grain);
+  color: var(--studio-cream);
+  font: 600 .9rem/1.2 var(--studio-lettered);
+  box-shadow: inset 0 0 0 2px #20140fbe, 0 3px 5px #39271744;
+}
+body.directed-house #dialog :is(.buttons button,#codeForm button):hover { filter: brightness(1.16); }
+@media (max-width: 760px) {
+  .music-scene .rehearsal { grid-template-columns: minmax(0,1fr); padding: 5px 5px 8px; }
+  .music-scene .rehearsal .panel,
+  .music-scene .rehearsal .panel + .panel { border-radius: 11px; }
+  .music-scene .rehearsal .panel + .panel { margin-top: 4px; }
+}
