@@ -53,6 +53,13 @@ footer{padding:25px 0 50px;border-top:1px solid #6b4c36;color:var(--muted);font:
 footer a{color:var(--gold)}
 @media(max-width:760px){.room-photo{min-height:34rem;align-items:end;background-position:67% center;background-image:linear-gradient(0deg,#17120ff0 0%,#201712ca 30%,transparent 65%),url("assets/denali-music-room.webp")}.hero{padding:36px 18px}h1{margin-top:15px}.rehearsal,.below{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.wrap{width:min(100% - 28px,1100px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.capo-notes{margin-top:1rem;border-top:1px solid #876b55a8;padding-top:.25rem}
+.capo-notes summary{min-height:44px;align-content:center;cursor:pointer;color:#493222;font:600 1.05rem/1.2 var(--studio-lettered,Georgia)}
+.capo-notes select{font:inherit;display:block;width:100%;min-height:44px;padding:.45em .65em;color:#37291f;background:#f9edd9;border:1px solid #876b55;border-radius:5px}
+.capo-notes table{width:100%;border-collapse:collapse;margin-top:.75rem;color:#493222;font:600 .97rem/1.25 var(--studio-lettered,Georgia)}
+.capo-notes th,.capo-notes td{text-align:left;padding:.4rem .35rem;border-bottom:1px solid #876b554d}
+.capo-caption{text-align:left;font-size:.82rem;padding:0 .35rem .2rem;color:#594034}
+
 </style>
   <link rel="stylesheet" href="assets/room-controls.css?v=1">
   <link rel="stylesheet" href="assets/studio-finish.css?v=2">
@@ -81,6 +88,20 @@ F        G        C</textarea>
         <label for="transposed">Transposed chord chart</label><textarea id="transposed" readonly spellcheck="false" aria-live="off"></textarea>
         <div class="actions"><button class="action room-sign" type="button" id="copy">Copy new chords</button><button class="action alt room-sign" type="button" id="reset">Reset</button></div>
         <p class="small" id="copyStatus" role="status" aria-live="polite"></p>
+        <details class="capo-notes">
+          <summary>Capo &amp; chord shapes</summary>
+          <label for="capo-mode">What are you starting with?</label>
+          <select id="capo-mode"><option value="shape">A shape I can play</option><option value="sound">The chord I want to hear</option></select>
+          <label for="capo-chord" id="capo-chord-label">Shape to play</label>
+          <select id="capo-chord"></select>
+          <p class="small" id="capo-guide">Read down to see what the same shape sounds like at each fret.</p>
+          <table aria-describedby="capo-guide">
+            <caption class="capo-caption">Capo positions in standard tuning</caption>
+            <thead><tr><th scope="col">Capo fret</th><th scope="col">Play</th><th scope="col">Hear</th></tr></thead>
+            <tbody id="capo-rows"></tbody>
+          </table>
+          <p class="small">★ marks familiar open shapes: C, A, G, E, D, Am, Em and Dm. Other shapes may use a barre.</p>
+        </details>
       </div>
     </section>
   </main>
@@ -117,6 +138,35 @@ F        G        C</textarea>
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(result.value).then(function(){status.textContent="Copied. Go make some noise.";},function(){status.textContent="Copy unavailable. Select the text above instead.";});}
     else{result.focus();result.select();status.textContent="Selected the chords. Choose Copy from your device menu.";}
   });
+  var capoMode=document.getElementById("capo-mode");
+  var capoChord=document.getElementById("capo-chord");
+  var easyShapes=new Set(["0","9","7","4","2","9m","4m","2m"]);
+  [false,true].forEach(function(minor){
+    flats.forEach(function(n,i){capoChord.add(new Option(n+(minor?" minor":" major"),i+(minor?"m":"")));});
+  });
+  capoChord.value="9";
+  function renderCapo(){
+    var inverse=capoMode.value==="sound";
+    var root=parseInt(capoChord.value,10);
+    var quality=capoChord.value.endsWith("m")?"m":"";
+    document.getElementById("capo-chord-label").textContent=inverse?"Chord you want to hear":"Shape to play";
+    document.getElementById("capo-guide").textContent=inverse?
+      "Look for a starred shape at a comfortable fret. Every row sounds the same chord.":
+      "Read down to see what the same shape sounds like at each fret.";
+    var rows=document.getElementById("capo-rows");
+    rows.replaceChildren();
+    for(var fret=0;fret<=7;fret++){
+      var shape=inverse?(root-fret+12)%12:root;
+      var sounds=inverse?root:(root+fret)%12;
+      var row=rows.insertRow();
+      row.insertCell().textContent=fret===0?"No capo":fret;
+      row.insertCell().textContent=flats[shape]+quality+(easyShapes.has(shape+quality)?" ★":"");
+      row.insertCell().textContent=flats[sounds]+quality;
+    }
+  }
+  capoMode.addEventListener("change",renderCapo);
+  capoChord.addEventListener("change",renderCapo);
+  renderCapo();
   source.addEventListener("input",render);
   render();
 })();
