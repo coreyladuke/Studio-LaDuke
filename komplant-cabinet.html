@@ -581,8 +581,57 @@
         transition: none;
       }
     }
+    .cabinet-sound {
+      position: absolute;
+      left: 53.5%;
+      top: 83%;
+      min-height: 44px;
+      min-width: 60px;
+      padding: 21px 0 0;
+      border: 0;
+      background: transparent;
+      color: #c3ad82;
+      z-index: 23;
+      text-shadow: 0 1px 1px #020202;
+      font: bold clamp(.48rem,1.5vw,.62rem) monospace;
+      letter-spacing: .13em;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .cabinet-sound::before,
+    .cabinet-sound::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+    }
+    .cabinet-sound::before {
+      top: 8px;
+      width: 26px;
+      height: 10px;
+      transform: translateX(-50%);
+      border: 1px solid #6f6653;
+      border-radius: 12px;
+      background: #0b0a09;
+      box-shadow: 0 2px 3px #000, inset 0 1px 2px #000;
+    }
+    .cabinet-sound::after {
+      top: 9px;
+      width: 11px;
+      height: 8px;
+      transform: translateX(1px);
+      border: 1px solid #242521;
+      border-radius: 7px;
+      background: linear-gradient(#c7c7b9,#77786d 55%,#393b36);
+      box-shadow: 0 1px 2px #070705;
+    }
+    .cabinet-sound[aria-pressed="true"]::after {
+      transform: translateX(-12px);
+      background: linear-gradient(#a3a398,#68695e 55%,#353832);
+    }
+    .cabinet-sound:focus-visible { outline: 2px solid #ffe29a; }
   </style>
   <link rel="stylesheet" href="assets/room-controls.css?v=1">
+  <script src="assets/komplant-arcade-sound.js"></script>
 </head>
 
 <body class="studio-room cabinet-scene">
@@ -679,6 +728,8 @@
       aria-label="Insert coin and start game"
     ></button>
 
+    <button class="cabinet-sound" id="komplantCabinetSound" type="button" aria-label="Mute game sound" aria-pressed="false"><span data-sound-label>SOUND</span></button>
+
     <div
       class="combo-hint"
       id="comboHint"
@@ -698,6 +749,7 @@
 
   <script>
     "use strict";
+    window.KomplantSound?.mount(document.getElementById("komplantCabinetSound"), document);
 
     const GAME_FILE = "mortal-komplant.html";
 
@@ -1025,11 +1077,13 @@
       instruction.classList.add("hidden");
 
       if (gameIsWaitingForQuarter()) {
+        window.KomplantSound?.play("coin");
         rebootMachine();
         return;
       }
 
       if (gameIsOnStartScreen()) {
+        window.KomplantSound?.play("coin");
         animatePowerOn();
 
         window.setTimeout(() => {
@@ -1178,24 +1232,27 @@
         "JOYSTICK";
     }
 
-    iframe.addEventListener("load", () => {
+    // A cached same-origin game can finish before this inline script runs.
+    // Prepare one actual child document, never the initial about:blank.
+    let preparedGameDocument;
+    function prepareLoadedGame() {
+      const loadedDocument = getGameDocument();
+      if (!loadedDocument || loadedDocument === preparedGameDocument ||
+          !loadedDocument.getElementById("startScreen")) return;
+      preparedGameDocument = loadedDocument;
+
       window.setTimeout(() => {
+        if (getGameDocument() !== loadedDocument) return;
         addCabinetModeStyles();
 
         if (startAfterReload) {
           startAfterReload = false;
-
-          /*
-            The newly loaded iframe is now completely fresh.
-          */
-
           screenBlackout.classList.remove("show");
-
           animatePowerOn();
 
           window.setTimeout(() => {
+            if (getGameDocument() !== loadedDocument) return;
             startLoadedGame();
-
             machineRebooting = false;
           }, 420);
         } else {
@@ -1203,7 +1260,9 @@
           coinButton.classList.add("ready");
         }
       }, 170);
-    });
+    }
+    iframe.addEventListener("load", prepareLoadedGame);
+    if (getGameDocument()?.readyState === "complete") prepareLoadedGame();
 
     cabinetButtons.forEach((button) => {
       button.addEventListener(
@@ -1341,7 +1400,7 @@
           sendMove("block");
         }
 
-        if (event.key === "Enter") {
+        if (event.key === "Enter" && event.target.id !== "komplantCabinetSound") {
           useCoinSlot();
         }
       }

@@ -328,6 +328,29 @@
       font-style: normal;
     }
 
+    .drawer-object-copy .pond-map {
+      position: relative;
+      display: inline-grid;
+      justify-items: start;
+      gap: 2px;
+      min-height: 54px;
+      margin: 0 0 16px 3px;
+      padding: 9px 24px 10px 13px;
+      border: 1px solid #b69b68;
+      background:
+        linear-gradient(102deg, transparent 63%, #72644245 64%, #f4deb26b 65%, transparent 66%),
+        radial-gradient(ellipse at 95% 20%, #93784e82, transparent 36%),
+        #e2cda3;
+      box-shadow: 2px 4px 6px #160f0a90;
+      color: #2e3429;
+      line-height: 1.15;
+      text-decoration: none;
+      transform: rotate(-2deg);
+    }
+
+    .pond-map small { font-size: .875rem; font-style: italic; }
+    .pond-map strong { text-decoration: underline; text-underline-offset: 3px; }
+
     .drawer-object-copy .drawer-back { margin-top: 3px; }
     .drawer-object-copy h3:focus { outline: none; }
 
@@ -347,7 +370,7 @@
       .drawer-object-copy { padding: 18px 20px 22px; }
     }
 
-    /* Fixed artwork sits inside the existing frames. */
+    /* These coordinates are the openings in the room plate, not replacement frames. */
     .art-frame {
       position: absolute;
       z-index: 8;
@@ -356,47 +379,18 @@
       padding: 0;
       border: 0;
       border-radius: 1px;
-      background: #302418;
+      background: #372a1f;
       cursor: pointer;
       isolation: isolate;
       transform-origin: center;
-      box-shadow:
-        inset 0 0 8px rgba(0,0,0,.52),
-        0 2px 7px rgba(0,0,0,.18);
     }
 
-    .art-frame::after {
-      content: "";
+    .frame-insert {
       position: absolute;
       inset: 0;
-      z-index: 3;
       pointer-events: none;
-      background:
-        linear-gradient(118deg, #ffd9a414, transparent 33%, #4a2e1526 78%, #1c100933);
-      box-shadow: inset 0 0 6px 1px #160f08a8;
-    }
-
-    .art-frame img {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: center;
-      padding: 4%;
-      background: #302418;
-      pointer-events: none;
-      filter: brightness(.80) contrast(.94) saturate(.88);
       transform-origin: 0 0;
-      transition: filter 160ms ease;
       backface-visibility: hidden;
-    }
-
-    .art-frame:hover img,
-    .art-frame:focus-visible img {
-      filter: brightness(.91) contrast(.98) saturate(.93);
     }
 
     .art-frame:focus-visible {
@@ -416,8 +410,18 @@
       merely being clipped into an angled shape.
     */
     .frame-4 {
-      left:74.5299%; top:12.4408%; width:6.0684%; height:13.1517%;
-      clip-path:polygon(0% 16.22%,100% 0%,100% 98.20%,0% 100%);
+      left:76.4648%; top:12.3047%; width:5.6966%; height:13.4766%;
+      clip-path:polygon(0% 15.94%,99.43% 0%,100% 96.38%,.57% 100%);
+    }
+    .frame-5 {
+      left:84.375%; top:18.65%; width:3.06%; height:13.99%;
+      --frame-mat:#766f5a;
+      clip-path:polygon(0% 5%,100% 0%,100% 100%,0% 96%);
+    }
+    .frame-7 {
+      left:94.34%; top:16.3%; width:4.30%; height:17.48%;
+      --frame-mat:#9b8766;
+      clip-path:polygon(0% 5%,100% 0%,100% 100%,0% 96%);
     }
     .frame-6 {
       left:88.0342%; top:17.5355%; width:3.6752%; height:15.4028%;
@@ -434,8 +438,8 @@
 
     /* Easel canvas, also projectively warped rather than just rotated. */
     .frame-10 {
-      left:66.6667%; top:27.4882%; width:9.8291%; height:19.7867%;
-      clip-path:polygon(9.57% 0%,100% 0%,83.48% 100%,0% 92.22%);
+      left:68.3594%; top:27.4414%; width:10.0260%; height:20.1660%;
+      clip-path:polygon(17.21% .24%,100% 0%,84.42% 100%,0% 89.83%);
     }
 
     /* HOTSPOTS */
@@ -500,152 +504,33 @@
       cursor: pointer;
     }
 
+    /* A hinged section of ladder under the beam, rather than a hanging CTA. */
     .fort-hatch {
-      position: absolute;
-      left: -11%;
-      top: 0;
-      width: 122%;
-      height: 16%;
-
-      border: 1px solid rgba(224, 184, 111, 0.52);
-      border-radius: 2px;
-
-      background:
-        linear-gradient(
-          to bottom,
-          rgba(31, 21, 15, 0.96),
-          rgba(83, 53, 31, 0.96)
-        );
-
-      box-shadow:
-        inset 0 -4px 8px rgba(0, 0, 0, 0.48),
-        0 4px 11px rgba(0, 0, 0, 0.5);
-
-      transition:
-        box-shadow 180ms ease,
-        filter 180ms ease;
+      position:absolute;left:-11%;top:0;width:122%;height:17%;
+      background:url("assets/cartridge-shelf-wood.webp") 42% 61% / 240px auto;
+      transform:skewY(-5deg);transform-origin:left bottom;border-radius:0 2px 1px 2px;
+      border-bottom:3px solid #362116;box-shadow:inset 0 -5px 12px #110a08b0,0 3px 5px #100a08ba;
     }
-
+    .fort-ladder {
+      position:absolute;left:17%;top:13%;width:69%;height:49%;overflow:visible;
+      transform:skewY(-5deg) rotate(-5deg);transform-origin:50% 0;
+      filter:drop-shadow(1px 2px 1px #150b06ae);transition:transform 180ms ease;
+      pointer-events:none;
+    }
     .fort-rope {
-      position: absolute;
-      left: 50%;
-      top: 15%;
-
-      width: 2px;
-      height: 49%;
-
-      background:
-        linear-gradient(
-          to right,
-          #5e4327,
-          #d1a15b 48%,
-          #5a3d23
-        );
-
-      box-shadow:
-        0 0 4px rgba(255, 205, 105, 0.34);
-
-      transform-origin: top center;
-      transition: transform 180ms ease;
+      position:absolute;left:54%;top:57%;width:2px;height:17%;
+      background:linear-gradient(to right,#563a26,#c59b61 55%,#402919);transform-origin:top;
     }
-
-    .fort-rope::before {
-      content: "";
-
-      position: absolute;
-      left: 50%;
-      top: -4px;
-
-      width: 7px;
-      height: 7px;
-
-      border: 2px solid #977045;
-      border-radius: 50%;
-      background: #24170f;
-
-      transform: translateX(-50%);
-    }
-
     .fort-handle {
-      position: absolute;
-      left: 50%;
-      top: 59%;
-
-      min-width: 70px;
-      padding: 5px 8px;
-
-      color: #fff1c9;
-      background:
-        linear-gradient(
-          to bottom,
-          #80552e,
-          #4c2d18
-        );
-
-      border: 1px solid rgba(248, 208, 127, 0.7);
-      border-radius: 5px;
-
-      box-shadow:
-        0 4px 10px rgba(0, 0, 0, 0.58),
-        0 0 10px rgba(255, 193, 75, 0.14);
-
-      text-align: center;
-      white-space: nowrap;
-      font-family: Arial, sans-serif;
-      font-size: clamp(8px, 0.72vw, 11px);
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      line-height: 1.1;
-
-      transform: translateX(-50%) rotate(-2deg);
-      transform-origin: top center;
-      transition:
-        background 180ms ease,
-        box-shadow 180ms ease;
+      position:absolute;left:54%;top:73%;width:13px;height:16px;
+      border:2px solid #a18159;border-radius:50%;background:none;
+      box-shadow:1px 2px 1px #27170c90,inset 0 1px #f9d59066;
+      transform:translateX(-47%) rotate(-12deg);
     }
-
-    .fort-entry:hover .fort-hatch,
-    .fort-entry:focus-visible .fort-hatch {
-      filter: brightness(1.18);
-      box-shadow:
-        inset 0 -4px 8px rgba(0, 0, 0, 0.4),
-        0 5px 15px rgba(0, 0, 0, 0.52),
-        0 0 17px rgba(255, 194, 79, 0.35);
-    }
-
-    .fort-entry:hover .fort-rope,
-    .fort-entry:focus-visible .fort-rope {
-      transform: scaleY(1.05);
-    }
-
-    .fort-entry:hover .fort-handle,
-    .fort-entry:focus-visible .fort-handle {
-      background:
-        linear-gradient(
-          to bottom,
-          #a36a36,
-          #5f371c
-        );
-
-      box-shadow:
-        0 5px 12px rgba(0, 0, 0, 0.62),
-        0 0 15px rgba(255, 202, 89, 0.42);
-    }
-
-    .fort-entry:focus-visible {
-      outline: 2px solid rgba(255, 220, 142, 0.94);
-      outline-offset: 3px;
-      border-radius: 6px;
-    }
-
-    .fort-entry:active .fort-rope {
-      transform: scaleY(1.12);
-    }
-
-    .fort-entry:active .fort-handle {
-      animation: none;
-      transform: translateX(-50%) translateY(8px) rotate(2deg);
-    }
+    .fort-entry:is(:hover,:focus-visible) .fort-ladder { transform:skewY(-5deg) rotate(-1deg); }
+    .fort-entry:focus-visible {outline:2px solid #ffdc8e;outline-offset:3px;border-radius:4px}
+    .fort-entry:active .fort-rope {transform:scaleY(1.18)}
+    @media(prefers-reduced-motion:reduce){.fort-ladder{transition:none}}
 
     .arcade-hotspot {
       left: 59.65%;
@@ -772,6 +657,14 @@
     .stereo-controls.minimized .stereo-control:not(.stereo-minimize) {
       display: none;
     }
+    .stereo-caption { min-width: 0; flex: 1 1 auto; }
+    .stereo-controls.minimized .stereo-caption { display: none; }
+    .stereo-source {
+      display: block;
+      margin-top: 2px;
+      color: #f4e3bf;
+      font: .69rem/1.2 Arial, sans-serif;
+    }
     .stereo-now-playing {
       min-width:0; flex:1 1 auto; overflow:hidden; margin:0;
       white-space:nowrap; text-overflow:ellipsis;
@@ -817,190 +710,146 @@
       }
     }
 
-    /* Light stays inside the cabinet glass and leaks softly onto its bezel. */
+    .workshop-repairs {
+      position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+    }
+
+    /* Art and fluorescent title are painted into the cabinet, not UI. */
     .arcade-hotspot {
-      container-type: inline-size;
-      filter: drop-shadow(0 0 3px rgba(115, 214, 93, .18));
+      left:58.1%;top:26.55%;width:11.72%;height:30.85%;
+      clip-path:polygon(17% 0,79% 0,100% 10%,94% 30%,85% 65%,80% 84%,80% 100%,7% 100%,1% 51%,12% 44%,21% 20%,14% 15%);
+    }
+    .arcade-hotspot:focus-visible { outline:none; }
+    .arcade-hotspot:focus-visible::after {
+      inset: 22% 31% 57% 20%;
+      transform:skew(-9deg) rotate(3deg);
+      border:1px solid #a3efdf;
+      border-radius:10%;
+      box-shadow:0 0 6px #57efd7,inset 0 0 6px #57efd780;
+      background:#8bf6d82e;
+    }
+    .arcade-hotspot[data-credit="accepted"]::before {
+      content:""; position:absolute; pointer-events:none;
+      left:25%;top:25%;width:48%;height:18%;
+      background: radial-gradient(ellipse,#a5f7944b,transparent 70%);
     }
 
-    .arcade-hotspot::before {
-      content: "";
-      position: absolute;
-      top: 19%;
-      left: 15%;
-      width: 65%;
-      height: 29%;
-      border-radius: 10% 12% 14% 10% / 9% 10% 17% 15%;
-      clip-path: polygon(8% 0, 96% 5%, 91% 100%, 0 95%);
-      pointer-events: none;
-      background:
-        linear-gradient(116deg, rgba(230,255,218,.18) 0 7%, transparent 20% 100%),
-        radial-gradient(ellipse at 46% 58%, rgba(153,224,104,.55), rgba(52,127,52,.35) 39%, rgba(4,13,8,.88) 78%),
-        repeating-linear-gradient(0deg, rgba(207,255,192,.05) 0 1px, transparent 1px 3px);
+    /*
+      Museum-style inserts fitted to the individual photographed openings.
+      The existing wood carries the frame; these nested surfaces are just the mat,
+      beveled inner cut, and artwork. Only the mounted previews pick up room light.
+    */
+    .art-frame .frame-insert {
+      background-color: var(--mount-color);
+      background-image:
+        radial-gradient(ellipse at 28% 15%, #e5bf8624, transparent 77%),
+        linear-gradient(149deg, #24161b35, transparent 38%, #25181263),
+        repeating-linear-gradient(117deg, #543b2510 0 1px, #caac7c0f 1px 2px, transparent 2px 4px);
       box-shadow:
-        inset 0 0 10px rgba(0,0,0,.92),
-        inset 1px 1px 2px rgba(221,255,196,.26),
-        0 0 7px rgba(105,215,76,.28);
-      opacity: .72;
+        inset 0 1.5px 3.5px #1d130df0,
+        inset 1px 0 2px #2a1a11ad,
+        inset 0 -1px 1px #d7ad7670;
     }
 
-    .arcade-marquee {
+    .art-frame .print-recess {
       position: absolute;
-      top: 4%;
-      left: 9%;
-      width: 83%;
-      height: 13%;
-      display: grid;
-      place-content: center;
-      transform: rotate(1deg);
-      color: #f6edb0;
-      background: linear-gradient(#19251a, #3f5e34 55%, #233b2c);
-      box-shadow: inset 0 0 4px #d6e99c8c, 0 0 5px #adff5138;
-      font: 900 clamp(6px, 10cqw, 13px)/.86 Georgia, serif;
-      text-align: center;
-      text-transform: uppercase;
-      text-shadow: 0 1px 2px #101a0d;
-      pointer-events: none;
+      inset: var(--mount-inset);
+      isolation: isolate;
+      overflow: hidden;
+      background: var(--mount-paper);
+      box-shadow: 0 -1px 0 #2e2116bb, 0 1px .5px #dfbc8988;
     }
 
-    .arcade-marquee::after {
+    .art-frame .print-recess::after {
       content: "";
       position: absolute;
-      inset: -17% -10%;
-      z-index: -1;
-      border-radius: 50%;
-      background: rgba(169, 221, 91, .18);
-      filter: blur(7px);
+      inset: 0;
+      pointer-events: none;
+      border: solid transparent;
+      border-width: var(--cut,1px);
+      border-color: #322317b8 #301f176b #d9c09a9c #b3906759;
+      box-shadow: inset 0 .9px 2px #2417108c;
+    }
+
+    .art-frame .print-recess img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: var(--mount-fit, cover);
+      object-position: var(--mount-position, center);
+      mix-blend-mode: var(--mount-blend, normal);
+      filter: brightness(var(--mount-light,.83)) saturate(var(--mount-saturation,.85)) sepia(.06);
+    }
+
+    .art-frame .frame-insert::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 25% 17%, #e7b98012, transparent 77%),
+        linear-gradient(143deg, #32221443, transparent 35% 56%, #25160d35);
+      box-shadow: inset 0 0 5px #1a10097f;
+    }
+
+    /* Ink on rag paper, warm linen, or a dark shadow box, as appropriate to the work. */
+    .frame-1 { --mount-color:#8d7b5f; --mount-paper:#baa589; --mount-inset:9% 7% 13%; --mount-blend:multiply; }
+    .frame-2 { --mount-color:#9e8b6f; --mount-paper:#c0aa8b; --mount-inset:11% 8% 17%; --mount-blend:multiply; }
+    .frame-3 { --mount-color:#625e4a; --mount-paper:#2a3027; --mount-inset:6% 8% 10%; --mount-position:42% center; --mount-light:.89; }
+    .frame-4 { --mount-color:#8b6d51; --mount-paper:#b69a75; --mount-inset:18% 7% 21%; --mount-fit:contain; --mount-blend:multiply; --mount-light:.87; }
+    .frame-5 { --mount-color:#574e40; --mount-paper:#282922; --mount-inset:5% 10% 8%; --mount-position:44% center; --mount-light:.82; }
+    .frame-6 { --mount-color:#6f674f; --mount-paper:#564b35; --mount-inset:6% 11% 9%; --mount-position:55% center; --mount-light:.84; }
+    .frame-7 { --mount-color:#78674f; --mount-paper:#514637; --mount-inset:5% 8% 8%; --mount-position:43% center; --mount-light:.78; }
+    .frame-8 { --mount-color:#615746; --mount-paper:#20251a; --mount-inset:8% 8% 15%; --mount-position:center 63%; --mount-light:.91; }
+    .frame-9 { --mount-color:#8f795b; --mount-paper:#a28a66; --mount-inset:19% 6% 22%; --mount-fit:contain; --mount-light:.85; }
+
+    /* The easel is raw linen, not a portrait print in a picture mat. */
+    .frame-10 {
+      background: transparent;
+      --mount-color:#644f2e45;
+      --mount-fit:contain;
+      --mount-light:.78;
+      --mount-saturation:.76;
+    }
+    .frame-10 .frame-insert {
+      /* Let the real canvas weave in the plate show through, instead of a CSS checker. */
+      background-image:
+        radial-gradient(ellipse at 21% 13%,#d1bb932f,transparent 92%),
+        linear-gradient(151deg,#2d211539,transparent 45%,#291b1444);
+      box-shadow: inset 0 1px 3px #48342375, inset 0 -1.5px 2px #1e170e6e;
+    }
+    .frame-10 .print-recess {
+      inset: 12% 6% 15%;
+      overflow: visible;
+      background: none;
+      box-shadow: none;
+    }
+    .frame-10 .print-recess::after { display: none; }
+
+    /* Registered to the existing scene: the room and all hotspots stay put. */
+    .bench-real-details {
+      position: absolute;
+      left: 15.234375%;
+      top: 27.734375%;
+      width: 44.20572917%;
+      height: 27.734375%;
       pointer-events: none;
     }
 
-    .arcade-hotspot:hover::before,
-    .arcade-hotspot:focus-visible::before {
-      opacity: 1;
+    /* Closed lids sit on the original artwork, using the same room coordinates. */
+    .finn-blink {
+      position: absolute;
+      left: 18.1640625%;
+      top: 74.70703125%;
+      width: 3.84114583%;
+      height: 2.734375%;
+      z-index: 26;
+      pointer-events: none;
+      opacity: 0;
     }
 
-    /* FIN FETCH — side-view running sprite plus a pixel-aligned empty-bed patch. */
-    .fin-bed-patch {
-      position:absolute;
-      left:7.6923%;
-      top:71.0900%;
-      width:25.2137%;
-      height:27.8436%;
-      z-index:26;
-      display:block;
-      opacity:0;
-      pointer-events:none;
-      border-radius:50%;
-      background:
-        radial-gradient(
-          ellipse at 50% 54%,
-          #211a16 0 50%,
-          #342923 51% 65%,
-          #181310 66% 72%,
-          transparent 73%
-        );
-      filter:drop-shadow(0 7px 5px rgba(0,0,0,.36));
-      transition:opacity 70ms linear;
-    }
-    .fin-bed-patch.show { opacity:1; }
-
-    .fin-runner {
-      position:absolute;
-      left:15.4%;
-      top:72.4%;
-      width:12.8%;
-      height:auto;
-      z-index:31;
-      pointer-events:none;
-      opacity:0;
-      overflow:visible;
-      transform-origin:50% 75%;
-      filter:drop-shadow(0 5px 5px rgba(0,0,0,.46));
-    }
-
-    .fin-runner.run {
-      animation:finRunAcrossRoom 1050ms cubic-bezier(.18,.67,.2,1) forwards;
-    }
-
-    /* Legs deliberately cycle out of phase so he reads as RUNNING, not levitating. */
-    .fin-runner.run .fin-leg-a,
-    .fin-runner.run .fin-leg-c {
-      animation:finLegA 105ms ease-in-out infinite alternate;
-      transform-origin:50% 10%;
-    }
-    .fin-runner.run .fin-leg-b,
-    .fin-runner.run .fin-leg-d {
-      animation:finLegB 105ms ease-in-out infinite alternate;
-      transform-origin:50% 10%;
-    }
-    .fin-runner.run .fin-tail {
-      animation:finTail 95ms ease-in-out infinite alternate;
-      transform-origin:160px 49px;
-    }
-    .fin-runner.run .fin-ear {
-      animation:finEar 120ms ease-in-out infinite alternate;
-      transform-origin:58px 28px;
-    }
-
-    @keyframes finLegA { from{transform:rotate(24deg)} to{transform:rotate(-30deg)} }
-    @keyframes finLegB { from{transform:rotate(-28deg)} to{transform:rotate(26deg)} }
-    @keyframes finTail { from{transform:rotate(-7deg)} to{transform:rotate(12deg)} }
-    @keyframes finEar { from{transform:rotate(-4deg)} to{transform:rotate(12deg)} }
-
-    @keyframes finRunAcrossRoom {
-      0% {
-        left:15.4%; top:72.4%;
-        opacity:0;
-        transform:translate(0,0) rotate(-7deg) scale(1.02);
-      }
-      7% { opacity:1; }
-      26% {
-        left:12.8%; top:66.2%;
-        opacity:1;
-        transform:rotate(-10deg) scale(.94);
-      }
-      53% {
-        left:9.1%; top:55.0%;
-        opacity:1;
-        transform:rotate(-13deg) scale(.78);
-      }
-      78% {
-        left:6.0%; top:42.2%;
-        opacity:1;
-        transform:rotate(-16deg) scale(.58);
-      }
-      100% {
-        left:4.4%; top:31.0%;
-        opacity:0;
-        transform:rotate(-18deg) scale(.34);
-      }
-    }
-
-    .thrown-ball {
-      position:absolute;
-      left:25.2%;
-      top:83.0%;
-      z-index:32;
-      width:clamp(8px,.85vw,14px);
-      aspect-ratio:1;
-      border-radius:50%;
-      pointer-events:none;
-      opacity:0;
-      background:
-        radial-gradient(circle at 34% 30%,
-          #f4ff92 0 18%,#c9df37 32%,#8fa520 72%,#65730f 100%);
-      box-shadow:0 2px 5px rgba(0,0,0,.55),0 0 7px rgba(214,255,79,.25);
-    }
-    .thrown-ball.fly {
-      animation:throwBall 820ms cubic-bezier(.2,.72,.25,1) forwards;
-    }
-
-    @keyframes throwBall {
-      0% { left:25.2%; top:83%; opacity:0; transform:scale(.65) rotate(0deg); }
-      8% { opacity:1; }
-      44% { left:14.7%; top:51%; opacity:1; transform:scale(.92) rotate(300deg); }
-      76% { left:8.1%; top:32%; opacity:1; transform:scale(.62) rotate(540deg); }
-      100% { left:5.0%; top:24.5%; opacity:0; transform:scale(.35) rotate(760deg); }
+    @media (prefers-reduced-motion: reduce) {
+      .finn-blink { opacity: 0 !important; }
     }
 
     /* A small brass position rail, not a floating pagination widget. */
@@ -1198,8 +1047,7 @@
       backdrop-filter: blur(5px);
 
       transition:
-        opacity 200ms ease,
-        visibility 200ms ease;
+        opacity 170ms ease;
     }
 
     .menu-overlay.open {
@@ -1346,8 +1194,7 @@
       visibility: hidden;
 
       transition:
-        opacity 200ms ease,
-        visibility 200ms ease;
+        opacity 170ms ease;
     }
 
     .viewer.open {
@@ -1445,6 +1292,11 @@
     }
   </style>
   <link rel="stylesheet" href="assets/room-controls.css?v=4">
+  <link rel="stylesheet" href="assets/studio-finish.css?v=1">
+  <link rel="stylesheet" href="assets/workshop-windows/scene.css">
+  <script src="assets/workshop-windows/scene.js" defer></script>
+  <link rel="stylesheet" href="assets/workshop-fetch/fetch.css">
+  <script src="assets/workshop-fetch/fetch.js" defer></script>
 </head>
 
 <body class="studio-room workshop-scene">
@@ -1464,60 +1316,167 @@
       id="workshop"
       aria-label="Studio LaDuke creative workshop"
     >
+      <svg class="workshop-repairs" viewBox="0 0 1536 1024" preserveAspectRatio="none"
+        aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="shopRepairFeather" x="-3%" y="-4%" width="106%" height="108%" color-interpolation-filters="sRGB">
+            <feGaussianBlur stdDeviation="2.6"/>
+          </filter>
+          <mask id="arcadePlate" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024">
+            <path filter="url(#shopRepairFeather)" fill="#fff"
+              d="M920 266 L1040 266 L1076 293 L1065 358 L1057 408 L1041 482 L1049 577 L1000 583 L895 583 L884 438 L914 396 L927 354 L915 326 Z"/>
+          </mask>
+          <mask id="sewingRepair" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024">
+            <path filter="url(#shopRepairFeather)" fill="#fff"
+              d="M1208 440 L1232 383 L1255 358 L1279 352 L1298 371 L1327 396 L1327 442 L1370 457 L1421 471 L1475 486 L1542 487 L1542 670 L1509 657 L1495 653 L1463 644 L1435 641 L1413 632 L1393 612 L1385 560 L1367 524 L1345 507 L1303 504 L1247 502 L1198 500 Z"/>
+          </mask>
+          <mask id="sparseToolWall" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024">
+            <path filter="url(#shopRepairFeather)" fill="#fff"
+              d="M439 192 L484 184 L507 203 L505 318 L516 354 L505 388 L473 400 L241 399 L248 288 L426 281 Z
+                 M746 280 L913 281 L928 319 L922 383 L894 398 L746 398 L741 370 L757 348 Z"/>
+          </mask>
+        </defs>
+        <image href="assets/workshop-arcade/workbench-wall.webp" x="221" y="182" width="733" height="225" mask="url(#sparseToolWall)"/>
+        <image href="assets/workshop-arcade/sewing-wall.webp" x="1197" y="340" width="339" height="350" mask="url(#sewingRepair)"/>
+        <image href="assets/workshop-arcade/cabinet.webp" x="877" y="251" width="210" height="349" mask="url(#arcadePlate)"/>
+      </svg>
+      <div class="shop-window bench-pane" aria-hidden="true">
+        <span class="window-precip"></span>
+        <div id="moon-window" hidden>
+          <video muted playsinline loop preload="none"
+            data-src="assets/workshop-windows/a-trip-to-the-moon.mp4"></video>
+        </div>
+      </div>
+      <div class="shop-window door-pane" aria-hidden="true"><span class="window-precip"></span></div>
+      <div class="workshop-lamp-wash" aria-hidden="true"></div>
+      <button class="moon-rocket" id="moon-rocket" type="button" aria-pressed="false"
+        aria-controls="moon-window" aria-label="Launch the little rocket to see the moon" hidden>
+        <svg viewBox="0 0 42 60" class="rocket-model" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="rocketChrome">
+              <stop stop-color="#353937"/><stop offset=".2" stop-color="#959894"/>
+              <stop offset=".37" stop-color="#f2ead2"/><stop offset=".47" stop-color="#d5d3c7"/>
+              <stop offset=".61" stop-color="#777d7a"/><stop offset=".79" stop-color="#444641"/>
+              <stop offset="1" stop-color="#aaa498"/>
+            </linearGradient>
+            <linearGradient id="rocketFin" x2="1" y2="1">
+              <stop stop-color="#d8d8ce"/><stop offset=".42" stop-color="#868a87"/>
+              <stop offset="1" stop-color="#2b2b27"/>
+            </linearGradient>
+            <radialGradient id="rocketPort" cx=".31" cy=".26" r=".72">
+              <stop stop-color="#b3dae3"/><stop offset=".36" stop-color="#3b5d6e"/><stop offset="1" stop-color="#14232c"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="19" cy="55" rx="16" ry="3" fill="#1b140f" opacity=".62"/>
+          <path d="M12 30 Q6 39 4 52 L13 48 L18 40 M30 30 Q34 34 38 51 L29 48 L24 40"
+            fill="url(#rocketFin)" stroke="#373936" stroke-width=".8"/>
+          <path d="M15 45 L14 53 Q21 56 28 53 L27 45Z" fill="url(#rocketFin)" stroke="#494841" stroke-width=".6"/>
+          <path d="M21 3 C11 13 8.5 28 11.7 42 Q14 50 21 51 Q28 50 30.3 42 C33.5 28 31 13 21 3Z"
+            fill="url(#rocketChrome)" stroke="#555650" stroke-width=".75"/>
+          <path d="M21 5 Q15 15 14.8 21" fill="none" stroke="#fff2d0" stroke-opacity=".8" stroke-width="1"/>
+          <path d="M11.8 41 Q21 46 30.2 41 M13.8 18 Q20.3 21 28.2 18" fill="none" stroke="#5d5c51" stroke-width=".75"/>
+          <circle cx="21" cy="28" r="6" fill="url(#rocketFin)" stroke="#383e3b" stroke-width=".7"/>
+          <circle class="rocket-port" cx="21" cy="28" r="4.5" fill="url(#rocketPort)"/>
+          <path d="M21 39 Q23 43 23 52 L19 54 L19 48Z" fill="url(#rocketFin)" stroke="#53524a" stroke-width=".55"/>
+        </svg>
+      </button>
+
+      <svg class="bench-real-details" viewBox="0 0 679 284" preserveAspectRatio="none"
+        aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="toolWallBlend" x="-5%" y="-15%" width="110%" height="130%">
+            <feGaussianBlur stdDeviation="3.1"/>
+          </filter>
+          <mask id="toolWallMask" maskUnits="userSpaceOnUse" x="0" y="0" width="679" height="284">
+            <path fill="white" filter="url(#toolWallBlend)" d="M10 2 H255 L259 75 L237 103 L12 105 Z M542 2 H668 L668 63 L654 73 L548 73 L536 56 Z"/>
+          </mask>
+        </defs>
+        <image href="assets/workshop-wall-tools.webp" width="679" height="284"
+          preserveAspectRatio="none" mask="url(#toolWallMask)"/>
+      </svg>
+
+      <svg class="bench-real-details" viewBox="0 0 679 284" preserveAspectRatio="none"
+        aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="benchBlend" x="-5%" y="-15%" width="110%" height="130%">
+            <feGaussianBlur stdDeviation="3.2"/>
+          </filter>
+          <mask id="benchDetailMask" maskUnits="userSpaceOnUse" x="0" y="0" width="679" height="284">
+            <!-- The finish and tool silhouettes replace only their real positions in the room. -->
+            <path fill="white" filter="url(#benchBlend)"
+              d="M16 119 L100 115 L106 95 L162 94 L168 111 L271 109 L284 87
+              L310 87 L327 82 L349 82 L367 85 L397 86 L418 85 L449 90 L470 92
+              L481 115 L601 117 L631 118 L663 118 L670 146 L666 151 L631 153 L624 156
+              L620 190 L616 234 L577 236 L566 204 L565 153 L510 152
+              L486 149 L71 149 L13 140 Z"/>
+          </mask>
+        </defs>
+        <image href="assets/workshop-bench-detail.webp" width="679" height="284"
+          preserveAspectRatio="none" mask="url(#benchDetailMask)"/>
+      </svg>
+
 
       <button
         class="art-frame frame-1"
         type="button"
       >
-        <img src="5009BA2B-780C-4A6C-A6AA-4B5CDD3174C6.png" alt="King Salmon">
+        <span class="frame-insert"><span class="print-recess"><img src="5009BA2B-780C-4A6C-A6AA-4B5CDD3174C6.png" alt="King Salmon"></span></span>
       </button>
 
       <button
         class="art-frame frame-2"
         type="button"
       >
-        <img src="4F9C4F6E-34A2-494D-847B-AB3DDA3E75AA.png" alt="Living the Flat Life">
+        <span class="frame-insert"><span class="print-recess"><img src="4F9C4F6E-34A2-494D-847B-AB3DDA3E75AA.png" alt="Living the Flat Life"></span></span>
       </button>
 
       <button
         class="art-frame frame-3"
         type="button"
       >
-        <img src="9F7F0E8D-FD9F-43F4-863E-308974B7AD58.jpeg" alt="Blue painted panel">
+        <span class="frame-insert"><span class="print-recess"><img src="assets/gallery-prepped/face-in-moss.webp" alt="Face in the moss" data-art="face-in-moss.webp"></span></span>
       </button>
 
       <button
         class="art-frame frame-4"
         type="button"
       >
-        <img src="IMG_0014.jpeg" alt="Patterned painted panel">
+        <span class="frame-insert"><span class="print-recess"><img src="650B0A6A-1B85-4665-82D7-95FF79C8761E.png" alt="Oh Buoy"></span></span>
+      </button>
+
+      <button class="art-frame frame-5" type="button">
+        <span class="frame-insert"><span class="print-recess"><img src="9F7F0E8D-FD9F-43F4-863E-308974B7AD58.jpeg" alt="Blue painted panel"></span></span>
       </button>
 
       <button
         class="art-frame frame-6"
         type="button"
       >
-        <img src="IMG_0082.jpeg" alt="Tree painting">
+        <span class="frame-insert"><span class="print-recess"><img src="assets/workshop-mounts/cedar-and-paddles.webp" alt="Tree painting" data-art="IMG_0082.jpeg"></span></span>
+      </button>
+
+      <button class="art-frame frame-7" type="button">
+        <span class="frame-insert"><span class="print-recess"><img src="IMG_0014.jpeg" alt="Patterned painted panel"></span></span>
       </button>
 
       <button
         class="art-frame frame-8"
         type="button"
       >
-        <img src="7528563F-9204-4651-A65A-2A7450DCE740.png" alt="Nightlight">
+        <span class="frame-insert"><span class="print-recess"><img src="7528563F-9204-4651-A65A-2A7450DCE740.png" alt="Nightlight"></span></span>
       </button>
 
       <button
         class="art-frame frame-9"
         type="button"
       >
-        <img src="52095D7B-9D55-4D6C-A87C-DA519D179B9A.png" alt="Geoduck">
+        <span class="frame-insert"><span class="print-recess"><img src="52095D7B-9D55-4D6C-A87C-DA519D179B9A.png" alt="Geoduck"></span></span>
       </button>
       <button
         class="art-frame frame-10"
         type="button"
       >
-        <img src="650E29C5-1949-4A2D-9B0C-9F2B31BB3934.png" alt="UFO and salmon">
+        <span class="frame-insert"><span class="print-recess"><img src="assets/workshop-mounts/ufo-canvas-transfer.webp" alt="UFO and salmon" data-art="650E29C5-1949-4A2D-9B0C-9F2B31BB3934.png"></span></span>
       </button>
 
       <button
@@ -1532,11 +1491,18 @@
       <a
         class="fort-entry"
         href="mavericks-fort.html"
-        aria-label="Pull the cord to enter Maverick's Fort"
+        aria-label="Pull down the attic ladder to Maverick's Fort"
       >
         <span class="fort-hatch" aria-hidden="true"></span>
+        <svg class="fort-ladder" viewBox="0 0 80 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="ladderTread" x2="0" y2="1"><stop stop-color="#b28a5d"/><stop offset=".36" stop-color="#866043"/><stop offset="1" stop-color="#452b1b"/></linearGradient></defs>
+          <path d="M10 1 L16 89 L22 94 L22 1Z M61 1 L60 94 L67 90 L73 1Z" fill="#573824" stroke="#2c1b12" stroke-width="2"/>
+          <path d="M20 17 L65 16 L64 23 L20 25Z M21 37 L63 35 L62 43 L21 46Z M21 57 L62 55 L61 63 L22 66Z M22 77 L61 74 L60 82 L22 85Z" fill="url(#ladderTread)" stroke="#523621" stroke-width="1.6"/>
+          <path d="M9 7 L19 9 L19 15 L10 14Z M63 7 L74 6 L73 13 L63 14Z" fill="#706757" stroke="#29211b"/>
+          <path d="M18 53 L23 53 L24 61 L18 60Z M62 50 L68 49 L67 58 L61 59Z" fill="#5c5548" stroke="#272018"/>
+        </svg>
         <span class="fort-rope" aria-hidden="true"></span>
-        <span class="fort-handle" aria-hidden="true">MAV’S FORT</span>
+        <span class="fort-handle" aria-hidden="true"></span>
       </a>
 
       <a
@@ -1544,7 +1510,6 @@
         href="komplant-cabinet.html"
         aria-label="Play Mortal KomPlant on the arcade cabinet"
       >
-        <span class="arcade-marquee" aria-hidden="true">Mortal<br>KomPlant</span>
       </a>
 
       <a
@@ -1564,7 +1529,7 @@
         class="hotspot dog-hotspot"
         id="dogHotspot"
         type="button"
-        aria-label="Finn"
+        aria-label="Say hi to Finn"
       ></button>
 
       <a
@@ -1581,72 +1546,8 @@
         aria-label="Workshop stereo"
       ></button>
 
-      <div
-        class="thrown-ball"
-        id="thrownBall"
-        aria-hidden="true"
-      ></div>
-
-      <div
-        class="fin-bed-patch"
-        id="finBedPatch"
-        aria-hidden="true"
-      ></div>
-
-      <svg
-        class="fin-runner"
-        id="finRunner"
-        viewBox="0 0 220 112"
-        role="img"
-        aria-label="Finn running after the tennis ball"
-      >
-        <defs>
-          <linearGradient id="finWhite" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#f4eee2"/>
-            <stop offset="1" stop-color="#c7bbaa"/>
-          </linearGradient>
-          <linearGradient id="finBrown" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#9a673e"/>
-            <stop offset="1" stop-color="#5b351f"/>
-          </linearGradient>
-        </defs>
-
-        <!-- tail points right; Finn is facing/running left toward the door -->
-        <g class="fin-tail">
-          <path d="M159 51 C183 41 190 25 205 20 C196 34 196 51 174 61 Z"
-                fill="url(#finWhite)" stroke="#4a3325" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M184 34 C193 28 198 23 205 20 C201 29 198 36 194 41 Z"
-                fill="url(#finBrown)" opacity=".9"/>
-        </g>
-
-        <ellipse cx="126" cy="60" rx="50" ry="29"
-                 fill="url(#finWhite)" stroke="#4a3325" stroke-width="3"/>
-        <path d="M137 35 C157 39 168 52 165 68 C151 75 143 72 137 62 Z"
-              fill="url(#finBrown)" opacity=".92"/>
-
-        <!-- neck and head -->
-        <path d="M86 45 C76 36 67 33 58 36 L53 70 C66 76 80 75 93 66 Z"
-              fill="url(#finWhite)" stroke="#4a3325" stroke-width="3"/>
-        <ellipse cx="56" cy="48" rx="28" ry="25"
-                 fill="url(#finBrown)" stroke="#4a3325" stroke-width="3"/>
-        <path d="M31 46 C19 46 13 51 9 58 C19 64 31 64 42 59 Z"
-              fill="url(#finWhite)" stroke="#4a3325" stroke-width="3"/>
-        <circle cx="10" cy="57" r="5" fill="#181411"/>
-        <path class="fin-ear" d="M49 28 C41 8 58 10 68 29 L60 42 Z"
-              fill="#5f3723" stroke="#40261a" stroke-width="3"/>
-        <circle cx="44" cy="43" r="3.6" fill="#181411"/>
-        <circle cx="43" cy="42" r="1.2" fill="#fff" opacity=".8"/>
-        <path d="M54 65 C43 65 36 62 31 58" fill="none" stroke="#4a3325" stroke-width="2" opacity=".55"/>
-        <path d="M76 43 L80 68" stroke="#24211f" stroke-width="5" opacity=".85"/>
-        <circle cx="80" cy="57" r="3" fill="#c79a42"/>
-
-        <!-- four legs, animated in opposite pairs -->
-        <g class="fin-leg-a"><path d="M91 70 C85 80 80 91 75 104" fill="none" stroke="url(#finWhite)" stroke-width="12" stroke-linecap="round"/><path d="M75 104 L63 106" stroke="#d8d0c3" stroke-width="8" stroke-linecap="round"/></g>
-        <g class="fin-leg-b"><path d="M112 76 C110 88 115 96 123 105" fill="none" stroke="url(#finWhite)" stroke-width="12" stroke-linecap="round"/><path d="M123 105 L135 105" stroke="#d8d0c3" stroke-width="8" stroke-linecap="round"/></g>
-        <g class="fin-leg-c"><path d="M145 75 C137 86 132 96 129 107" fill="none" stroke="url(#finWhite)" stroke-width="12" stroke-linecap="round"/><path d="M129 107 L117 108" stroke="#d8d0c3" stroke-width="8" stroke-linecap="round"/></g>
-        <g class="fin-leg-d"><path d="M164 68 C170 80 176 90 184 99" fill="none" stroke="url(#finWhite)" stroke-width="12" stroke-linecap="round"/><path d="M184 99 L196 98" stroke="#d8d0c3" stroke-width="8" stroke-linecap="round"/></g>
-      </svg>
-
+      <img class="finn-blink" id="finnBlink" src="assets/workshop-finn-blink.png"
+        alt="" aria-hidden="true" width="59" height="28" decoding="async" draggable="false">
     </main>
 
   </div>
@@ -1707,7 +1608,7 @@
 
     <nav class="menu-links">
 
-      <a class="menu-link" href="house.html?room=art">The House</a>
+      <a id="workshopReturn" class="menu-link" href="house.html?room=foyer">Front Hall</a>
       <a class="menu-link" href="index.html">
         Front Room
       </a>
@@ -1724,12 +1625,12 @@
         Directory
       </a>
 
-      <a class="menu-link" href="projects.html">
-        Projects
+      <a class="menu-link" href="projects.html#workshop">
+        Workshop services
       </a>
 
       <a class="menu-link" href="commissions/">
-        Commission Mission Control
+        Prepare a commission brief
       </a>
 
       <a class="menu-link" href="mavericks-fort.html">
@@ -1883,11 +1784,9 @@
     id="stereoControls"
     aria-label="Workshop stereo controls"
   >
-    <div
-      class="stereo-now-playing"
-      id="stereoNowPlaying"
-    >
-      Workshop stereo
+    <div class="stereo-caption">
+      <div class="stereo-now-playing" id="stereoNowPlaying">Workshop stereo</div>
+      <small class="stereo-source">Guest tracks, not <em>Moments</em></small>
     </div>
 
     <div class="stereo-buttons">
@@ -1897,7 +1796,7 @@
         type="button"
         aria-label="Previous track"
       >
-        ◀
+        ◀︎
       </button>
 
       <button
@@ -1906,7 +1805,7 @@
         type="button"
         aria-label="Play or pause"
       >
-        ▶
+        ▶︎
       </button>
 
       <button
@@ -1915,7 +1814,7 @@
         type="button"
         aria-label="Next track"
       >
-        ▶
+        ▶︎
       </button>
 
       <button
@@ -1993,7 +1892,8 @@
       "52095D7B-9D55-4D6C-A87C-DA519D179B9A.png",
       "IMG_0082.jpeg",
       "IMG_0014.jpeg",
-      "9F7F0E8D-FD9F-43F4-863E-308974B7AD58.jpeg"
+      "9F7F0E8D-FD9F-43F4-863E-308974B7AD58.jpeg",
+      "face-in-moss.webp"
     ];
 
     const sceneViewport =
@@ -2008,6 +1908,15 @@
 
     const menuButton =
       document.getElementById("menuButton");
+
+    const cameFrom = new URLSearchParams(location.search).get("from");
+    const workshopReturn = document.getElementById("workshopReturn");
+    if (cameFrom === "art") {
+      workshopReturn.href = "house.html?room=art";
+      workshopReturn.textContent = "Back to the Art Studio";
+    } else if (cameFrom === "foyer") {
+      workshopReturn.textContent = "Back to the Front Hall";
+    }
 
     const menuPanel =
       document.getElementById("menuPanel");
@@ -2035,17 +1944,6 @@
 
     const toast =
       document.getElementById("toast");
-
-    const thrownBall =
-      document.getElementById("thrownBall");
-
-    const finRunner =
-      document.getElementById("finRunner");
-
-    const finBedPatch =
-      document.getElementById("finBedPatch");
-
-    let finGone = false;
 
     const stereoHotspot =
       document.getElementById("stereoHotspot");
@@ -2095,9 +1993,35 @@
 
     let viewerTouchStartX = 0;
 
+    let frameTapFallback;
+    window.addEventListener("pointerdown", () => clearTimeout(frameTapFallback), { capture: true });
     frames.forEach(frame => {
+      const openMount = () => {
+        const mount = frame.querySelector("img");
+        openViewer(mount.dataset.art || mount.getAttribute("src"));
+      };
+      let press;
+      frame.addEventListener("pointerdown", event => {
+        press = event.pointerType === "touch" && event.isPrimary
+          ? { id: event.pointerId, x: event.clientX, y: event.clientY }
+          : null;
+      });
+      frame.addEventListener("pointercancel", () => { press = null; });
+      frame.addEventListener("pointerup", event => {
+        const start = press;
+        press = null;
+        if (!start || start.id !== event.pointerId || sceneViewport.classList.contains("dragging") ||
+          Math.hypot(start.x - event.clientX, start.y - event.clientY) > 8) return;
+        // A canceled pan can leave some touch browsers without a synthesized click.
+        // Only a stationary press released on this same frame gets the fallback.
+        if (document.elementFromPoint(event.clientX, event.clientY)?.closest(".art-frame") !== frame) return;
+        frameTapFallback = setTimeout(() => {
+          if (!viewer.classList.contains("open")) openMount();
+        }, 105);
+      });
       frame.addEventListener("click", () => {
-        openViewer(frame.querySelector("img").getAttribute("src"));
+        clearTimeout(frameTapFallback);
+        if (!viewer.classList.contains("open")) openMount();
       });
     });
 
@@ -2107,19 +2031,23 @@
       corners, which is what makes the angled right wall read correctly.
     */
     const perspectiveFrameQuads = {
-      "frame-4": [[0,18],[71,0],[71,109],[0,111]],
+      "frame-4": [[0,22],[87,0],[87.5,133],[.5,138]],
+      "frame-5": [[0,7],[47,0],[47,143],[0,137]],
       "frame-6": [[0,6],[43,0],[43,130],[0,128]],
+      "frame-7": [[0,9],[66,0],[66,179],[0,172]],
       "frame-8": [[0,0],[62,7],[62,73],[0,59]],
       "frame-9": [[0,0],[63,7],[63,82],[0,68]],
-      "frame-10": [[11,0],[115,0],[96,167],[0,154]]
+      "frame-10": [[26.5,.5],[154,0],[130,206.5],[0,185.5]]
     };
 
     const perspectiveFrameSourceSizes = {
-      "frame-4": [71,111],
+      "frame-4": [87.5,138],
+      "frame-5": [47,143],
       "frame-6": [43,130],
+      "frame-7": [66,179],
       "frame-8": [62,73],
       "frame-9": [63,82],
-      "frame-10": [115,167]
+      "frame-10": [154,206.5]
     };
 
     function solveLinearSystem(matrix, values) {
@@ -2166,7 +2094,7 @@
       const className = Object.keys(perspectiveFrameQuads).find(name => frame.classList.contains(name));
       if (!className) return;
 
-      const image = frame.querySelector("img");
+      const image = frame.querySelector(".frame-insert");
       if (!image) return;
 
       const rect = frame.getBoundingClientRect();
@@ -2279,8 +2207,12 @@
       const filename =
         artworkFiles[activeArtworkIndex];
 
-      viewerImage.src =
-        filename;
+      const mount = frames.map(frame => frame.querySelector("img")).find(image =>
+        (image.dataset.art || image.getAttribute("src")) === filename);
+      viewerImage.alt = mount?.alt || "Studio LaDuke artwork";
+      viewerImage.src = filename === "face-in-moss.webp"
+        ? "assets/gallery-prepped/face-in-moss.webp"
+        : filename;
 
       viewerGallery.href =
         "gallery.html?art=" +
@@ -2355,9 +2287,10 @@
         track.title + " · " + track.artist;
 
       const playing = !workshopStereo.paused;
+      stereoPlayPause.dataset.playing = String(playing);
 
       stereoPlayPause.textContent =
-        playing ? "Ⅱ" : "▶";
+        playing ? "Ⅱ︎" : "▶︎";
 
       stereoHotspot.classList.toggle(
         "is-playing",
@@ -2707,35 +2640,46 @@
       memoryDrawer.focus({ preventScroll: true });
     });
 
-    document
-      .getElementById("dogHotspot")
-      .addEventListener(
-        "click",
-        () => {
-          if (finGone) {
-            showToast("Finn is still outside conducting important tennis-ball business.");
-            return;
-          }
+    const finn = document.getElementById("dogHotspot");
+    const finnLids = document.getElementById("finnBlink");
+    const stillScene = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const reduceFinnMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let blinkAnimation;
+    let idleBlink;
 
-          finGone = true;
+    function blinkFinn(doubleBlink = false) {
+      if (!document.hidden && !reduceFinnMotion()) {
+        blinkAnimation?.cancel();
+        const blink = [{opacity: 0}, {opacity: 1, offset: .32},
+          {opacity: 1, offset: .56}, {opacity: 0}];
+        const greeting = [
+          {opacity: 0}, {opacity: 1, offset: .12}, {opacity: 1, offset: .24},
+          {opacity: 0, offset: .36}, {opacity: 0, offset: .57},
+          {opacity: 1, offset: .72}, {opacity: 1, offset: .83}, {opacity: 0}
+        ];
+        blinkAnimation = finnLids.animate(doubleBlink ? greeting : blink,
+          {duration: doubleBlink ? 465 : 170, easing: "linear"});
+      }
+      queueFinnBlink();
+    }
 
-          thrownBall.classList.remove("fly");
-          finRunner.classList.remove("run");
-          void thrownBall.offsetWidth;
-          void finRunner.offsetWidth;
+    function queueFinnBlink() {
+      window.clearTimeout(idleBlink);
+      if (!document.hidden && !reduceFinnMotion()) {
+        idleBlink = window.setTimeout(blinkFinn, 4300 + Math.random() * 4100);
+      }
+    }
 
-          finBedPatch.classList.add("show");
-          thrownBall.classList.add("fly");
-
-          window.setTimeout(() => {
-            finRunner.classList.add("run");
-          }, 55);
-
-          showToast("You throw the ball. Finn bolts after it.");
-
-          document.getElementById("dogHotspot").style.pointerEvents = "none";
-        }
-      );
+    finn.addEventListener("click", () => {
+      if (reduceFinnMotion()) showToast("Finn looks up from his bed.");
+      blinkFinn(true);
+    });
+    stillScene.addEventListener("change", () => {
+      blinkAnimation?.cancel();
+      queueFinnBlink();
+    });
+    document.addEventListener("visibilitychange", queueFinnBlink);
+    queueFinnBlink();
 
     window.addEventListener(
       "resize",
@@ -2777,5 +2721,6 @@
     }, 120);
   </script>
 
+  <script src="assets/workshop-arcade.js" defer></script>
 </body>
 </html>

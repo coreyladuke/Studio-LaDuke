@@ -1,0 +1,442 @@
+/* Wayfinding and little pieces of hardware. Keep the artwork and room hit areas intact.
+   The dark printed rim and warm paper are drawn from the existing gallery's sign work. */
+@font-face {
+  font-family: "Studio Fraunces";
+  src: url("fonts/fraunces-latin-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --studio-lettered: "Studio Fraunces", Georgia, serif;
+  --studio-ink: #2c1c16;
+  --studio-cream: #f7e5c5;
+  --studio-paper: #e4cda6 url("notice-paper.webp") 45% 56% / 420px auto;
+  --studio-grain: linear-gradient(154deg, #302019cc, #150f0de8),
+                  #2d2019 url("cartridge-shelf-wood.webp") 50% 48% / 310px auto;
+  --studio-rim: #b48e60;
+  --studio-knob: radial-gradient(circle at 38% 27%, #ffeecc, #d7ad73 44%, #956940 78%, #543420);
+}
+.studio-room .menu-title,
+.studio-room .menu-panel .menu-link,
+.studio-room :is(.room-sign,.scene-note),
+.workshop-scene .drawer-object-copy h3,
+.music-scene :is(h1,h2,h3),
+.project-scene :is(h1,h2,summary span),
+.commission-scene :is(h1,h2,legend),
+body.directed-house :is(#floorTag strong,#map h2,#dialog h2,.floorhead) {
+  font-family: var(--studio-lettered);
+  font-weight: 600;
+}
+.studio-room :is(.menu-button,.room-sign) {
+  -webkit-tap-highlight-color: transparent;
+}
+:is(.front-scene,.workshop-scene,.woods-scene) .menu-button:not(.open),
+.front-scene .turn-room {
+  padding: 0 .9rem;
+  min-height: 44px;
+  color: var(--studio-cream);
+  background: var(--studio-grain);
+  border: 1px solid var(--studio-rim);
+  border-radius: 48% / 32%;
+  box-shadow: inset 0 0 0 2px #20130ecc, inset 0 0 0 3px #a8744366, 1px 3px 7px #140c0abf;
+  font: 600 clamp(.78rem,2.9vw,.97rem)/1 var(--studio-lettered);
+  text-decoration: none;
+  text-shadow: 0 1px #160b06;
+  transform: none;
+}
+:is(.front-scene,.workshop-scene,.woods-scene) .menu-button .menu-label-open,
+:is(.front-scene,.workshop-scene,.woods-scene) .menu-button .menu-label-close {
+  border-color: transparent;
+  padding: 0;
+  font: inherit;
+}
+:is(.front-scene,.workshop-scene,.woods-scene) .menu-button:not(.open):is(:hover,:active),
+.front-scene .turn-room:hover {
+  filter: brightness(1.13);
+  transform: none;
+}
+.front-scene .work-note summary {
+  background: var(--studio-paper);
+  border: 1px solid #6d4b35;
+  border-radius: .22rem 47% 47% .22rem / .22rem 49% 49% .22rem;
+  padding: 0 .8rem 0 .58rem;
+  box-shadow: inset 0 0 0 2px #c4a679, 1px 3px 0 #57392b, 2px 5px 9px #140b078c;
+  font: 600 clamp(.78rem,3vw,.96rem)/1 var(--studio-lettered);
+  -webkit-tap-highlight-color: transparent;
+}
+.front-scene .work-note summary::before {
+  content: "";
+  flex: none;
+  width: .46rem;
+  height: .46rem;
+  border: 1px solid #603d2b;
+  border-radius: 50%;
+  background: #3c281c;
+  box-shadow: 0 0 0 1px #f4dfb5, 0 0 0 2px #97734c;
+}
+.front-scene .work-note nav {
+  border-top: 2px solid #75533c;
+  border-radius: 2px 2px 14px 5px;
+  padding-inline: .85rem;
+}
+.front-scene .work-note nav a:hover { text-decoration-thickness: 2px; }
+
+body.directed-house #frontLink,
+body.directed-house #mapOpen,
+body.directed-house #lookbar button {
+  min-height: 44px;
+  border: 1px solid var(--studio-rim);
+  color: var(--studio-cream);
+  background: var(--studio-grain);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px #20140fd9, inset 0 0 0 3px #a8774d80, 0 3px 8px #17100aca;
+}
+body.directed-house #frontLink {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 14px;
+  border-radius: 48% / 30%;
+  font: 600 .8rem/1 var(--studio-lettered);
+}
+body.directed-house #mapOpen {
+  font-size: 0;
+  display: grid;
+  place-items: center;
+}
+body.directed-house #mapOpen::before {
+  content: "";
+  width: 21px;
+  height: 21px;
+  background: url("studio-note-star.webp") center / contain no-repeat;
+}
+body.directed-house :is(#frontLink,#mapOpen,#lookbar button):hover {
+  filter: brightness(1.18);
+}
+body.directed-house #floorTag {
+  border: 1px solid var(--studio-rim);
+  border-radius: 52% / 33%;
+  background: var(--studio-grain);
+  padding: 8px 13px;
+  box-shadow: inset 0 0 0 2px #20140fc2, inset 0 0 0 3px #98704460, 0 4px 12px #17100ac2;
+}
+body.directed-house #floorTag::before,
+body.directed-house #floorTag::after { display: none; }
+body.directed-house #floorTag strong { font-size: clamp(.77rem,3vw,.95rem); }
+body.directed-house #floorTag small { font-size: .62rem; }
+body.directed-house #map {
+  background: var(--studio-paper);
+  border-right-width: 5px;
+}
+body.directed-house :is(#map .floorlinks,#roomPassages) button {
+  min-height: 44px;
+  border: 0;
+  border-bottom: 1px solid #805b4280;
+  border-radius: 0 0 17% 4%;
+  background: #f2dfbb85;
+  color: var(--studio-ink);
+  font: 600 .88rem/1.2 var(--studio-lettered);
+}
+body.directed-house #map .floorlinks button[aria-current="location"] {
+  color: var(--studio-cream);
+  background: #493429;
+}
+body.directed-house .entry-plan button {
+  border: 1px solid #785337;
+  border-radius: 45% / 28%;
+  background: var(--studio-paper);
+  font: 600 .75rem/1.1 var(--studio-lettered);
+}
+body.directed-house .entry-plan button[aria-current="location"] {
+  color: var(--studio-cream);
+  background: #493429;
+}
+body.directed-house .door .plaque,
+body.directed-house #plate .prop .hint {
+  background: var(--studio-grain);
+  border: 1px solid var(--studio-rim);
+  border-radius: 48% / 26%;
+  box-shadow: inset 0 0 0 2px #2d1d14, 0 3px 5px #0008;
+  color: var(--studio-cream);
+  font-family: var(--studio-lettered);
+  font-weight: 600;
+}
+
+.workshop-scene .stereo-controls {
+  background: var(--studio-grain);
+  border: 1px solid var(--studio-rim);
+  border-radius: 23px;
+  box-shadow: inset 0 0 0 2px #231711, 0 6px 20px #0009;
+}
+.workshop-scene .stereo-controls .stereo-control,
+.music-scene .controls .step {
+  background: var(--studio-knob);
+  border: 1px solid #7c5637;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px #f2d3a35c, inset 0 -2px #6b422780, 0 2px 2px #0008;
+  color: #24150e;
+}
+.workshop-scene .stereo-controls .stereo-control:hover,
+.music-scene .controls .step:hover { background: var(--studio-knob); filter: brightness(1.15); }
+.workshop-scene .stereo-now-playing {
+  font: 600 .78rem/1.25 var(--studio-lettered);
+}
+.gallery-scene .main-frame .caption {
+  background: var(--studio-paper);
+  border: 1px solid #765335;
+  border-radius: 50% / 22%;
+  box-shadow: inset 0 0 0 2px #a78458b0, 0 3px 6px #0008;
+  color: var(--studio-ink);
+  font: 600 clamp(.73rem,2.2vw,.95rem)/1.15 var(--studio-lettered);
+  letter-spacing: .02em;
+  text-shadow: none;
+}
+.gallery-scene .rail { border-radius: 999px; background: var(--studio-grain); }
+.gallery-scene .rail button { min-height: 44px; min-width: 44px; }
+.gallery-scene .back.room-sign,
+.gallery-scene .commissions,
+.music-scene .actions .room-sign,
+.commission-scene .actions button {
+  border-radius: 1px 38% 38% 1px / 1px 52% 52% 1px;
+  color: var(--studio-ink);
+  background: var(--studio-paper);
+  border: 1px solid #755137;
+  box-shadow: inset 0 0 0 2px #9a6e4066, 0 3px 1px #2e1c13aa;
+  font: 600 .88rem/1.16 var(--studio-lettered);
+  letter-spacing: 0;
+  clip-path: none;
+}
+.gallery-scene .commissions::before { display: none; }
+.gallery-scene .commissions { padding-right: 1.2rem; }
+.commission-scene .actions button { padding-right: 1.45rem; }
+.commission-scene .actions button.secondary,
+.music-scene .actions .room-sign.alt {
+  background: var(--studio-grain);
+  color: var(--studio-cream);
+  border-color: var(--studio-rim);
+}
+.gallery-scene .commissions:hover,
+.gallery-scene .back.room-sign:hover,
+.commission-scene .actions button:hover { filter: brightness(1.1); }
+.gallery-scene .hint { display: none; }
+@media (max-width: 650px) {
+  :is(.front-scene,.workshop-scene,.woods-scene) .menu-button:not(.open), .front-scene .turn-room { padding-inline: .61rem; }
+  .gallery-scene .commissions, .gallery-scene .back.room-sign { font-size: .76rem; }
+}
+@media (forced-colors: active) {
+  .front-scene .work-note summary, .studio-room :is(.menu-button,.room-sign), body.directed-house :is(#mapOpen,#frontLink,#floorTag,.plaque,.hint) {
+    border: 1px solid ButtonText;
+  }
+  body.directed-house #mapOpen { font-size: 1.25rem; }
+  body.directed-house #mapOpen::before { display: none; }
+}
+/* Keep the actual artwork rail clear at phone width. The side tags move up,
+   rather than shrinking the room controls or making the rail hard to tap. */
+@media (max-width: 700px) {
+  .gallery-scene .back.room-sign,
+  .gallery-scene .commissions {
+    top: var(--safe-top);
+    bottom: auto;
+  }
+}
+body.directed-house #mapOpen {
+  width: 51px;
+  height: 51px;
+  align-content: center;
+  gap: 2px;
+  line-height: 1;
+}
+body.directed-house #mapOpen::before { content: none; }
+body.directed-house #mapOpen .plan-label {
+  font: 1.45rem/1 Georgia, serif;
+}
+body.directed-house #floorTag { border-radius: 24px; }
+@media (max-width: 360px) and (orientation: portrait) {
+  .front-scene .work-note { top: calc(56px + env(safe-area-inset-top)); }
+}
+.workshop-scene .stereo-buttons { gap: 3px; }
+.workshop-scene .stereo-control { width: 44px; height: 44px; min-height: 44px; }
+.workshop-scene .stereo-controls.minimized { width: 54px; min-height: 54px; }
+@media (max-width: 700px) and (orientation: portrait) {
+  .workshop-scene .stereo-controls { top: auto; width: min(330px, calc(100vw - 28px)); }
+  .workshop-scene .stereo-controls.minimized { width: 54px; }
+}
+body.directed-house #map summary {
+  font: 600 1rem/1.2 var(--studio-lettered);
+  list-style: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+}
+body.directed-house #map summary::-webkit-details-marker { display: none; }
+body.directed-house #map summary::before {
+  content: "+";
+  color: #6e4631;
+  font-size: 1.24em;
+}
+body.directed-house #map details[open] > summary::before { content: "−"; }
+body.directed-house #map .house3d-map-door {
+  background: var(--studio-grain);
+  border: 1px solid var(--studio-rim);
+  border-radius: 46px 18px 18px 46px;
+  box-shadow: inset 0 0 0 2px #362019, 0 4px 6px #553e3280;
+}
+body.directed-house #map .house3d-map-door strong { font-family: var(--studio-lettered); font-weight: 600; }
+/* Use stamped control marks, never browser-dependent emoji glyphs. */
+.workshop-scene .stereo-controls .stereo-control {
+  font-size: 0;
+  text-shadow: none;
+}
+.workshop-scene .stereo-control::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: currentColor;
+  clip-path: polygon(18% 0,92% 50%,18% 100%);
+}
+.workshop-scene #stereoPrevious::before { transform: scaleX(-1); }
+.workshop-scene #stereoPlayPause[data-playing="true"]::before {
+  clip-path: none;
+  background: linear-gradient(90deg,currentColor 0 33%,transparent 33% 67%,currentColor 67% 100%);
+}
+.workshop-scene #stereoMinimize::before { height: 2px; clip-path: none; }
+.workshop-scene .stereo-controls.minimized #stereoMinimize::before {
+  height: 12px;
+  clip-path: polygon(39% 0,61% 0,61% 39%,100% 39%,100% 61%,61% 61%,61% 100%,39% 100%,39% 61%,0 61%,0 39%,39% 39%);
+}
+
+/* The print lives in the photographed frame, not over the hallway. */
+.room-print {
+  position: absolute;
+  display: block;
+  pointer-events: auto;
+  background: transparent;
+  border-radius: 1px;
+  outline-offset: 3px;
+  z-index: 2;
+}
+.room-print:hover,
+.room-print:focus-visible {
+  outline: 2px solid #f4d19c;
+  box-shadow: inset 0 0 14px #f8d09840;
+}
+
+/* A rehearsal notebook on the bench, rather than two dashboard cards. */
+.music-scene .top :is(.brand,nav),
+.music-scene .hero > div > a {
+  font-family: var(--studio-lettered);
+  font-weight: 600;
+}
+.music-scene .hero > div > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: .32em;
+  text-decoration-color: #d5aa79;
+}
+.music-scene .rehearsal {
+  --notebook-paper: #ede0cf;
+  gap: 0;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  align-items: stretch;
+  border: 1px solid #745043;
+  border-radius: 18px 18px 23px 23px / 12px 12px 21px 21px;
+  background: #492f28 url("cartridge-shelf-wood.webp") center / 380px auto;
+  padding: 7px 8px 10px;
+  box-shadow: 0 5px 0 #261811, 0 16px 30px #060301a0;
+}
+.music-scene .rehearsal .panel {
+  min-width: 0;
+  border: 0;
+  border-radius: 12px 3px 5px 13px / 9px 3px 5px 16px;
+  background: linear-gradient(90deg,#fbecdc50 0 77%,#946c4930 96%,#583f3455),
+              var(--notebook-paper) url("notice-paper.webp") center / 490px auto;
+  box-shadow: inset 0 -2px #a3846b, inset 0 -4px #f8edde;
+  color: #35281f;
+}
+.music-scene .rehearsal .panel + .panel {
+  border-radius: 3px 12px 13px 5px / 3px 9px 16px 5px;
+  background-image: linear-gradient(90deg,#583f344f,#946c491c 7%,#fbecdc55 30%), url("notice-paper.webp");
+}
+.music-scene .panel :is(p,.small) { color: #594034 !important; }
+.music-scene .panel label {
+  padding-bottom: .2rem;
+  border-bottom: 1px solid #876b55a8;
+  font: 600 .96rem/1.4 var(--studio-lettered);
+  letter-spacing: .025em;
+  text-transform: none;
+  color: #593e30;
+}
+.music-scene .controls .pitch {
+  min-width: min(122px,44%);
+  color: #593e30;
+  font: 600 .94rem/1.2 var(--studio-lettered);
+}
+.music-scene .panel textarea {
+  background: repeating-linear-gradient(transparent 0 calc(1.55em - 1px), #8e6b5340 calc(1.55em - 1px) 1.55em),#fffaf080;
+  background-position: 0 12px;
+  color: #37291f;
+  border: 1px solid #987456;
+  border-radius: 4px;
+  box-shadow: inset 0 2px 4px #825f3426;
+}
+.music-scene .panel textarea[readonly] { color: #593229; }
+.music-scene .panel .action { min-height: 44px; }
+.music-scene .panel :is(button,textarea):focus-visible { outline-color: #603423; }
+body.directed-house #dialog {
+  background: linear-gradient(#fae6cb59,#d4b29432),var(--studio-paper);
+  border-radius: 19px 4px 22px 6px;
+}
+body.directed-house #dialog :is(.buttons button,#codeForm button) {
+  min-height: 44px;
+  border: 1px solid var(--studio-rim);
+  border-radius: 48% / 31%;
+  background: var(--studio-grain);
+  color: var(--studio-cream);
+  font: 600 .9rem/1.2 var(--studio-lettered);
+  box-shadow: inset 0 0 0 2px #20140fbe, 0 3px 5px #39271744;
+}
+body.directed-house #dialog :is(.buttons button,#codeForm button):hover { filter: brightness(1.16); }
+@media (max-width: 760px) {
+  .music-scene .rehearsal { grid-template-columns: minmax(0,1fr); padding: 5px 5px 8px; }
+  .music-scene .rehearsal .panel,
+  .music-scene .rehearsal .panel + .panel { border-radius: 11px; }
+  .music-scene .rehearsal .panel + .panel { margin-top: 4px; }
+}
+
+.commission-scene .studio-email {display:inline-flex;align-items:center;min-height:44px;padding:.25rem .6rem;color:#f8d9af;font-weight:700;text-underline-offset:.22em}
+
+/* Scene cleanup: objects stay loud enough to find without competing with the art. */
+.gallery-scene .frame[data-presentation="whale-paper"] {
+  --mat:#716049;--mat-light:#baa789;
+}
+.gallery-scene .frame[data-presentation="whale-paper"] img {
+  mix-blend-mode:multiply;filter:none;
+}
+.gallery-scene .close-up .main-frame[data-presentation="whale-paper"] img{
+  mix-blend-mode:normal;filter:none;
+}
+.woods-scene .woods-sign{
+  top:29%;width:11%;min-width:150px;max-width:188px;padding:7px 8px 0;
+  border-width:2px;background:linear-gradient(165deg,#43291dbd,#231b13a8),
+    url("cartridge-shelf-wood.webp") 50% 51% / 225px auto;
+  box-shadow:inset 0 1px #a5804d66,inset 0 -2px 4px #1a180fb0,0 4px 8px #060d0bb5;
+}
+.woods-scene .woods-sign .woods-title{margin:0;color:#ead19c;font-family:var(--studio-lettered);text-shadow:0 1px #20150d}
+.woods-scene .woods-sign .audio-toggle{
+  min-height:44px;border:0;background:none;padding:0 .4rem;color:#edd9af;
+  font-family:var(--studio-lettered);font-size:.77rem;text-decoration:underline;text-underline-offset:.22em;
+}
+body.directed-house #housePocketToggle{
+  min-height:44px;border-color:#8c6553;border-radius:3px 11px 11px 3px;
+  color:#f4debb;background:linear-gradient(92deg,#44251f 0 11%,#6b392d 14%,#3d211b 100%);
+  box-shadow:inset 3px 0 #a7775960,inset 0 -2px #cca27242,0 3px 7px #0008;
+  font-family:var(--studio-lettered);
+}
+.commission-scene .entrance .start{
+  background:#483024 url("cartridge-shelf-wood.webp") center / 240px auto;
+  background-blend-mode:multiply;color:#fff0ce;border-color:#a5815c;border-radius:44% / 21%;
+  box-shadow:inset 0 0 0 2px #332016,0 3px 0 #1e130f;
+  font-family:var(--studio-lettered);letter-spacing:0;
+}

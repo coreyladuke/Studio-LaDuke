@@ -1,0 +1,4 @@
+Weather: NOAA/National Weather Service, Ketchikan International Airport (PAKT) observations, https://api.weather.gov/stations/PAKT/observations/latest
+Daylight: solar elevation calculated from fixed Ketchikan city coordinates, not the visitor's location. NOAA approximate solar position equations.
+Film: Georges Méliès, Le Voyage dans la Lune (A Trip to the Moon), 1902, public domain in the United States. Silent 12-second excerpt; modern narration and audio not included.
+Source: https://commons.wikimedia.org/wiki/File:Le_Voyage_Dans_La_Lune.ogv

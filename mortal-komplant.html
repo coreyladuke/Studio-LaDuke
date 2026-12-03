@@ -1468,6 +1468,24 @@
       box-shadow:
         inset 0 0 35px rgba(0, 0, 0, 0.9);
     }
+    .komplant-sound {
+      position: fixed;
+      top: max(.5rem, env(safe-area-inset-top));
+      right: max(.5rem, env(safe-area-inset-right));
+      min-height: 44px;
+      padding: .4rem .65rem;
+      border: 1px solid #836734;
+      border-radius: 3px;
+      background: #1b170f;
+      color: #e8ca83;
+      z-index: 150;
+      font: bold .66rem monospace;
+      letter-spacing: .1em;
+      cursor: pointer;
+    }
+    .komplant-sound[hidden] { display: none !important; }
+    .komplant-sound[aria-pressed="true"] { color: #c1b79e; }
+    .komplant-sound:focus-visible { outline: 2px solid #ffe29a; }
   </style>
 </head>
 
@@ -1645,8 +1663,30 @@
 
   </main>
 
+  <button class="komplant-sound" id="komplantSound" type="button" aria-label="Mute game sound" aria-pressed="false"><span data-sound-label>SOUND</span></button>
+  <script src="assets/komplant-arcade-sound.js"></script>
   <script>
     "use strict";
+    let audioHost;
+    try { audioHost = window.parent !== window && window.parent.KomplantSound; } catch {}
+    const arcadeSound = audioHost || window.KomplantSound;
+    const sound = (name) => arcadeSound?.play(name);
+    const soundButton = document.getElementById("komplantSound");
+    if (audioHost) {
+      soundButton.hidden = true;
+      document.addEventListener("keydown", event => {
+        if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.key.toLowerCase() !== "m") return;
+        window.parent.document.getElementById("komplantCabinetSound")?.click();
+      });
+      // A real action on the iframe's own screen can also unlock its cabinet.
+      for (const kind of ["pointerdown", "touchend", "click", "keydown"]) {
+        document.addEventListener(kind, event => {
+          if (event.isTrusted) audioHost.unlock();
+        }, {capture: true, passive: true});
+      }
+    } else {
+      arcadeSound?.mount(soundButton, document);
+    }
 
     const game = document.getElementById("game");
 
@@ -1756,6 +1796,11 @@
 
     function announce(text, persistent = false) {
       announcement.textContent = text;
+      if (text.startsWith("ROUND ")) sound("round");
+      else if (text === "FIGHT!") sound("fight");
+      else if (text === "FINISH HIM!") sound("finishReady");
+      else if (text === "BOB WINS" || text.endsWith(" DEFEATED")) sound("win");
+      else if (text === "FLYTRAP WINS" || text === "GAME OVER") sound("lose");
 
       announcement.classList.remove(
         "show",
@@ -1837,6 +1882,7 @@
     }
 
     function shakeTarget(target) {
+      sound(target === bob && bobBlocking ? "guardHit" : "hit");
       target.classList.add("hit");
       game.classList.add("screen-shake");
 
@@ -1917,6 +1963,7 @@
       rememberDirection(direction);
 
       if (direction === "left") {
+        sound("dodge");
         dodging = true;
         bob.classList.add("dodge-left");
 
@@ -1929,6 +1976,7 @@
       }
 
       if (direction === "right") {
+        sound("dodge");
         dodging = true;
         bob.classList.add("dodge-right");
 
@@ -1941,6 +1989,7 @@
       }
 
       if (direction === "up") {
+        sound("charge");
         locked = true;
         bob.classList.add("charging");
 
@@ -1957,6 +2006,7 @@
       }
 
       if (direction === "down") {
+        sound("block");
         bobBlocking = true;
         bob.classList.add("blocking");
         createShield();
@@ -1982,6 +2032,7 @@
       bobPower = 0;
 
       announce("RAZOR ALOE!");
+      sound("razor");
 
       setMessage(
         "Bob launches a storm of sharpened aloe."
@@ -2052,6 +2103,7 @@
       }
 
       if (key === "block") {
+        sound("block");
         bobBlocking = true;
         locked = true;
 
@@ -2068,6 +2120,7 @@
       update();
 
       if (key === "pot") {
+        sound("pot");
         bob.classList.add("pot-shot-animation");
         createPotProjectile();
 
@@ -2092,6 +2145,7 @@
       }
 
       if (key === "leaf") {
+        sound("leaf");
         bob.classList.add("leaf-slap-animation");
         createLeafArc();
 
@@ -2106,6 +2160,7 @@
 
             shakeTarget(flytrap);
           } else {
+            sound("miss");
             setMessage(
               "Leaf Slap misses. Flytrap remains offensively smug."
             );
@@ -2123,6 +2178,7 @@
       }
 
       if (key === "root") {
+        sound("root");
         bob.classList.add("root-animation");
         createRoots();
 
@@ -2189,6 +2245,7 @@
 
       window.setTimeout(() => {
         let damage = 0;
+        sound(enemyMove);
 
         if (enemyMove === "bite") {
           flytrap.classList.add("bite-animation");
@@ -2219,6 +2276,7 @@
         window.setTimeout(() => {
           if (dodging && Math.random() < 0.75) {
             damage = 0;
+            sound("miss");
             setMessage("Bob dodges the attack.");
           }
 
@@ -2438,6 +2496,7 @@
       finisherDarkness.classList.add("show");
 
       announce("UNHEALING ALOE!");
+      sound("finish");
 
       setMessage(
         "Bob weaponizes the healing process."
@@ -2460,6 +2519,7 @@
       });
 
       window.setTimeout(() => {
+        sound("smash");
         createSapBurst(78);
         createFragments(36);
         createPlantChunks(28);
@@ -2491,6 +2551,7 @@
       window.setTimeout(() => {
         bobRounds = 2;
         if(finalOpponent){
+          sound("win");
           victoryScreen.classList.add("show");
           setMessage("All three challengers have been aggressively gardened.");
         }else{
@@ -2699,6 +2760,7 @@
     startButton.addEventListener(
       "click",
       () => {
+        if (!audioHost) sound("coin");
         startScreen.classList.add("hidden");
         configureOpponent();
         window.setTimeout(startRound, 350);
