@@ -7,12 +7,12 @@
 <title>Studio LaDuke · The Living House</title>
 <meta name="description" content="Step inside Studio LaDuke: a dimensional artist's house with changing light, rainy Southeast Alaska woods, and unexpected discoveries.">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="assets/studio-house-3d.css?v=20261123b">
+<link rel="stylesheet" href="assets/studio-house-3d.css?v=20261203greenhouse">
 </head>
 <body>
 <main id="experience">
   <canvas id="world" tabindex="0" aria-label="Interactive 3D Studio LaDuke house. Drag to look around or use the Look buttons. Press 1 for the atrium, 2 for the living room, or use the room navigation buttons."></canvas>
-  <div id="still" hidden><img src="assets/front-room-wide.webp" alt="Warm carved-wood Studio LaDuke interior, with checkerboard floor and rainy trees outside."><p>The interactive 3D view isn't supported in this browser. You can still explore the original House.</p><a href="house.html?room=foyer">Enter the original House</a></div>
+  <div id="still" hidden><img src="assets/front-room-wide.webp" alt="Warm carved-wood Studio LaDuke interior, with checkerboard floor and rainy trees outside."><p>The interactive 3D view isn't supported in this browser. You can still explore the original House.</p><a href="house.html?room=foyer">Enter the original House</a> <a href="forest-path.html">Step out to Bob’s greenhouse</a></div>
   <div id="loading" role="status" aria-live="polite"><span class="loading-mark">✳</span><span>Opening the House</span></div>
   <header class="masthead">
     <a href="house.html?room=foyer" class="backdoor" aria-label="Return to the original Studio LaDuke House"><span class="handle">↶</span><span>Back to the House</span></a>
@@ -26,6 +26,7 @@
   <nav class="room-controls" aria-label="Explore modeled rooms">
     <button type="button" id="atrium" data-place="atrium" aria-pressed="true"><span class="engrave">I</span><span>Atrium</span></button>
     <button type="button" id="lounge" data-place="lounge" aria-pressed="false"><span class="engrave">II</span><span>Living Room</span></button>
+    <a class="woods-door" href="forest-path.html" aria-label="Step out to the Woods and Bob’s greenhouse"><span class="engrave" aria-hidden="true">↗</span><span>The Woods</span></a>
   </nav>
   <div class="look-controls" aria-label="Look around the room">
     <button type="button" id="look-left" aria-label="Look left">‹</button>

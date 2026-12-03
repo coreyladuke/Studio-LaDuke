@@ -27,9 +27,9 @@ button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible
 #where-label{color:#f4c28b;font:700 12px Arial,sans-serif;letter-spacing:.25em}
 .scene-caption p{margin:7px 0;font:italic clamp(15px,2.1vw,22px)/1.25 Georgia,serif;color:#f4dec5}
 .room-controls{position:absolute;z-index:6;bottom:clamp(101px,16vh,142px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px}
-.room-controls button{display:flex;align-items:center;gap:10px;white-space:nowrap;color:#d9c5a5;padding:9px 17px 9px 10px;border-radius:4px 16px 5px 14px;border:1px solid #997d63;background:linear-gradient(135deg,#2a2523eb,#151a18ee);box-shadow:inset 1px 1px 0 #ccaf854d,0 4px 0 #180f13,0 8px 14px #0008;transition:transform .23s,border-color .23s,background .23s;font:700 13px Georgia,serif}
+.room-controls :is(button,.woods-door){display:flex;align-items:center;gap:10px;white-space:nowrap;color:#d9c5a5;padding:9px 17px 9px 10px;border-radius:4px 16px 5px 14px;border:1px solid #997d63;background:linear-gradient(135deg,#2a2523eb,#151a18ee);box-shadow:inset 1px 1px 0 #ccaf854d,0 4px 0 #180f13,0 8px 14px #0008;transition:transform .23s,border-color .23s,background .23s;font:700 13px Georgia,serif}
 .room-controls button[aria-pressed=true]{background:linear-gradient(135deg,#68376b,#3c2628);border-color:#efb27b;color:#ffeccf;transform:translateY(-2px)}
-.room-controls button:hover{border-color:#ffdf9c}
+.room-controls :is(button,.woods-door):hover{border-color:#ffdf9c}
 .engrave{display:grid;place-items:center;width:28px;height:28px;border:1px solid #b99a6c;border-radius:50%;font:13px Georgia,serif;color:#f1c688}
 .look-controls{position:absolute;bottom:max(42px,calc(28px + env(safe-area-inset-bottom)));left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:16px;white-space:nowrap}
 .look-controls button{width:48px;height:48px;border:1px solid #d6b38580;border-radius:50%;background:#1c1e1cce;color:#f8dcb6;font:32px/1 Georgia,serif;box-shadow:0 4px 14px #0009}
@@ -37,7 +37,7 @@ button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible
 #discovery{position:absolute;z-index:5;left:50%;bottom:clamp(176px,23vh,215px);transform:translateX(-50%);max-width:min(420px,85vw);padding:0;opacity:0;pointer-events:none;transition:opacity .3s;text-align:center;font:italic 17px/1.35 Georgia,serif;text-shadow:0 2px 12px #000,0 1px 3px #000}
 #discovery.show{opacity:1}
 .footnote{position:absolute;z-index:3;bottom:max(9px,env(safe-area-inset-bottom));left:14px;margin:0;color:#b7a693;font:10px Arial,sans-serif;opacity:.65}
-@media(max-width:600px){.masthead{padding-left:12px;padding-right:12px}.identity h1{font-size:20px}.identity .overline{font-size:8px}.backdoor,.sound-control{font-size:0;padding:7px 10px;min-width:42px;justify-content:center}.backdoor .handle,.sound-symbol{font-size:22px}.scene-caption{top:calc(max(82px,env(safe-area-inset-top)) + 36px);max-width:85vw}.room-controls{bottom:118px;gap:7px}.room-controls button{font-size:12px;padding:9px 9px 9px 6px;gap:5px}.engrave{width:23px;height:23px;font-size:11px}.instruction{font-size:10px}.look-controls{bottom:max(54px,calc(37px + env(safe-area-inset-bottom)));gap:7px}.look-controls button{width:42px;height:42px}.footnote{font-size:9px}}
+@media(max-width:600px){.masthead{padding-left:12px;padding-right:12px}.identity h1{font-size:20px}.identity .overline{font-size:8px}.backdoor,.sound-control{font-size:0;padding:7px 10px;min-width:42px;justify-content:center}.backdoor .handle,.sound-symbol{font-size:22px}.scene-caption{top:calc(max(82px,env(safe-area-inset-top)) + 36px);max-width:85vw}.room-controls{bottom:118px;gap:7px}.room-controls :is(button,.woods-door){font-size:12px;padding:9px 9px 9px 6px;gap:5px}.engrave{width:23px;height:23px;font-size:11px}.instruction{font-size:10px}.look-controls{bottom:max(54px,calc(37px + env(safe-area-inset-bottom)));gap:7px}.look-controls button{width:42px;height:42px}.footnote{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 
 /* A discoverable keyboard path to every real model interaction. It stays
@@ -48,3 +48,5 @@ button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible
 .accessible-objects button{padding:9px 10px;text-align:left;color:#f3dfc6;border:1px solid #c0936f;background:#1f1b20}
 .accessible-objects button:hover,.accessible-objects button:focus-visible{background:#58305f;color:#fff2d2}
 @media(max-width:600px){.accessible-objects{bottom:125px}}
+
+.room-controls .woods-door{text-decoration:none;min-height:44px}.room-controls .woods-door:focus-visible{outline:2px solid #e1bb8f;outline-offset:3px}
