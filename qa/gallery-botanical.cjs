@@ -14,7 +14,7 @@ const engine=process.env.PLAYWRIGHT_ENGINE==='webkit'?webkit:chromium;
   await page.waitForURL('**/gallery.html?art=let-go.webp');
   await page.waitForFunction(()=>{const i=document.querySelector('#artwork');return i.alt.startsWith('Let Go')&&i.complete&&i.naturalWidth>0;});
   assert.equal(await page.locator('#mainFrame').getAttribute('data-presentation'),'botanical');
-  assert.match(await page.locator('#caption').textContent(),/Let Go.*19 of 19/);
+  assert.match(await page.locator('#caption').textContent(),/Let Go.*19 of 20/);
   const step=page.getByRole('button',{name:'Step closer to the artwork'});
   if(width===1440)await step.click();else await step.tap();
   assert.equal(await page.locator('.gallery-room.close-up').count(),1);
