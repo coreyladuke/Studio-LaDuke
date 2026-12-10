@@ -109,7 +109,8 @@
       pointer-events: none;
     }
 
-    .scene.fire-high .cedar-piece { animation: cedar-to-fire 480ms ease-in both; }
+    .scene.cedar-added .cedar-piece { animation: cedar-to-fire 480ms ease-in both; }
+    @media (prefers-reduced-motion: reduce) { .scene.cedar-added .cedar-piece { animation: none; } }
     @keyframes cedar-to-fire {
       0% { opacity: .95; }
       55% { opacity: 1; left: 17%; top: 36.5%; transform: rotate(12deg); }
@@ -141,11 +142,11 @@
       background: radial-gradient(ellipse 10% 16% at 24% 68.5%,
         #ffd68a55, #ef8c392e 32%, #d65f1410 58%, transparent 100%);
       opacity: .38;
-      transition: opacity .35s ease;
+      transition: opacity 1s ease;
       pointer-events: none;
     }
 
-    .scene.fire-high .fire-glow { opacity: 1; }
+    .scene.fire-high .fire-glow { opacity: var(--fire-opacity, 1); }
 
     .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 
@@ -199,7 +200,7 @@
       <div class="fire-glow" aria-hidden="true"></div>
       <img class="cedar-piece" src="assets/woods-cedar.webp" alt="" aria-hidden="true">
       <a class="hotspot workshop-door" href="house.html?room=porch" data-tip="Back into the House" aria-label="Return through the house back porch"></a>
-      <button class="hotspot firepit" id="firepit" type="button" data-tip="Tend the fire" aria-label="Tend the fire pit"></button>
+      <button class="hotspot firepit" id="firepit" type="button" data-tip="Tend the fire" aria-label="Add cedar to the fire pit"></button>
       <button class="hotspot firewood" id="firewood" data-tip="Add split cedar" type="button" aria-label="Put the split cedar on the fire"></button>
       <a class="hotspot fort-trail" href="mavericks-fort.html" data-tip="Trail to Mav's Fort" aria-label="Follow the trail to Maverick's Fort"></a>
       <a class="hotspot greenhouse bob-threshold" href="bob.html?from=woods" data-tip="Enter Bob's greenhouse" aria-label="Enter Bob's World greenhouse"></a>
@@ -230,7 +231,25 @@
     const firewood=document.getElementById("firewood");
     const fireStatus=document.getElementById("fireStatus");
     const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
-    let toastTimer, audioContext, fireTimer;
+    let toastTimer, audioContext, fireTimer, cedarTimer;
+    let fireUntil = 0;
+    const FIRE_ADD_MS = 60_000, FIRE_CAP_MS = 180_000;
+    function nextFireUntil(now, until) { return Math.min(now + FIRE_CAP_MS, Math.max(now, until) + FIRE_ADD_MS); }
+    function fireOpacity(now, until) { return .38 + .62 * Math.min(1, Math.max(0, (until - now) / FIRE_ADD_MS)); }
+    function updateFire() {
+      clearTimeout(fireTimer);
+      const now = Date.now();
+      if (fireUntil <= now) {
+        scene.classList.remove('fire-high');
+        scene.style.removeProperty('--fire-opacity');
+        if (fireUntil) fireStatus.textContent = 'The cedar has settled into embers.';
+        fireUntil = 0;
+        return;
+      }
+      scene.classList.add('fire-high');
+      scene.style.setProperty('--fire-opacity', String(fireOpacity(now, fireUntil)));
+      fireTimer = setTimeout(updateFire, 1000);
+    }
     let panX = 0, maxPan = 0;
     const soundPlaying = ambientSound(audioToggle, document.getElementById("woodsAudio"), sceneShell);
     studioConditions(sceneShell);
@@ -240,14 +259,19 @@
     function tone(freq=440,duration=.1,type="sine",volume=.025){const a=getAudio(),o=a.createOscillator(),g=a.createGain(),now=a.currentTime;o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(volume,now);g.gain.exponentialRampToValueAtTime(.0001,now+duration);o.connect(g);g.connect(a.destination);o.start(now);o.stop(now+duration)}
 
     function tendFire() {
-      if (scene.classList.contains("fire-high")) return;
-      scene.classList.add("fire-high");
-      fireStatus.textContent = "Cedar catches and the fire brightens.";
-      clearTimeout(fireTimer);
-      fireTimer = setTimeout(() => {
-        scene.classList.remove("fire-high");
-        fireStatus.textContent = "The fire settles.";
-      }, 3200);
+      if (cedarTimer) return;
+      const now = Date.now();
+      const previous = fireUntil;
+      fireUntil = nextFireUntil(now, fireUntil);
+      updateFire();
+      scene.classList.add("cedar-added");
+      cedarTimer = setTimeout(() => {
+        scene.classList.remove("cedar-added");
+        cedarTimer = null;
+      }, 600);
+      fireStatus.textContent = previous > now && fireUntil <= previous + 1000
+        ? "The fire is already well fed."
+        : "Cedar catches. The fire will burn for a while.";
       if (soundPlaying()) tone(190, .09, "triangle", .02);
       if (reducedMotion.matches) return;
       for (let i = 0; i < 9; i++) {
@@ -264,6 +288,7 @@
 
     firepit.addEventListener("click", tendFire);
     firewood.addEventListener("click", tendFire);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && fireUntil) updateFire(); });
     document.querySelectorAll(".bob-threshold").forEach(link=>link.addEventListener("click",event=>{
       if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
       try { sessionStorage.setItem("studio-woods-view", String(maxPan ? panX / maxPan : 0)); } catch {}
