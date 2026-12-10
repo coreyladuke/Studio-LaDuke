@@ -2646,6 +2646,7 @@
     const reduceFinnMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let blinkAnimation;
     let idleBlink;
+    let finnGreetings = 0;
 
     function blinkFinn(doubleBlink = false) {
       if (!document.hidden && !reduceFinnMotion()) {
@@ -2657,8 +2658,11 @@
           {opacity: 0, offset: .36}, {opacity: 0, offset: .57},
           {opacity: 1, offset: .72}, {opacity: 1, offset: .83}, {opacity: 0}
         ];
-        blinkAnimation = finnLids.animate(doubleBlink ? greeting : blink,
-          {duration: doubleBlink ? 465 : 170, easing: "linear"});
+        const sleepy = [{opacity: 0}, {opacity: 1, offset: .25},
+          {opacity: 1, offset: .72}, {opacity: 0}];
+        const slow = doubleBlink && finnGreetings % 3 === 0;
+        blinkAnimation = finnLids.animate(slow ? sleepy : doubleBlink ? greeting : blink,
+          {duration: slow ? 760 : doubleBlink ? 465 : 170, easing: "linear"});
       }
       queueFinnBlink();
     }
@@ -2671,7 +2675,9 @@
     }
 
     finn.addEventListener("click", () => {
-      if (reduceFinnMotion()) showToast("Finn looks up from his bed.");
+      if (document.getElementById("workshop").dataset.finnFetch) return;
+      finnGreetings += 1;
+      if (reduceFinnMotion()) showToast(finnGreetings % 3 === 0 ? "Finn gives a sleepy blink." : "Finn looks up from his bed.");
       blinkFinn(true);
     });
     stillScene.addEventListener("change", () => {
