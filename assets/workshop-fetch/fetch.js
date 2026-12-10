@@ -53,6 +53,16 @@
   let frame = 0;
   let finishTimer = 0;
   let attempt = 0;
+  let completed = 0;
+  // Keep the approved landing point and floor route; vary only the vertical bounce.
+  const throws = Object.freeze([315, 236, 392, 280]);
+  let arc = throws[0];
+  const returns = ["Finn brought the ball back. Throw it again whenever you like.", "A perfect retrieval. Finn would like another round.", "Finn has never heard the phrase 'last throw'.", "Ball returned. The tennis-ball department is fully operational."];
+  function finishFetch() {
+    const message = returns[completed % returns.length];
+    completed += 1;
+    reset(message);
+  }
 
   function shadow(x, y, rx, ry, opacity) {
     paint.save();
@@ -92,6 +102,7 @@
   }
 
   function paintMoment(time, [clean, sprites, ball], reduced) {
+    paint.globalAlpha = 1;
     paint.clearRect(0, 0, canvas.width, canvas.height);
     // The original ball vanishes at release; the resting dog stays until it pushes off.
     // Each part is derived from the same masked and registered room-plate crop.
@@ -114,7 +125,7 @@
     if (time < 930) {
       const p = clamp(time / 930);
       const [x, y] = coord(ballHome, ballLand, p);
-      drawBall(ball, x, y, 315 * p * (1 - p), lerp(34, 20, p), time);
+      drawBall(ball, x, y, arc * p * (1 - p), lerp(34, 20, p), time);
     } else if (time < 1830) {
       const p = clamp((time - 930) / 410), q = clamp((time - 1340) / 490);
       const [x, y] = coord(ballLand, ballStop, clamp(p * .78 + q * .22));
@@ -168,12 +179,13 @@
     catch { if (current === attempt) reset("Finn’s ball couldn’t load. Try again."); return; }
     if (current !== attempt) return;
 
+    arc = throws[completed % throws.length];
     room.dataset.finnFetch = "running";
     canvas.hidden = false;
     status.textContent = motion.matches ? "Finn brings the tennis ball back." : "You throw the ball. Finn gives chase!";
     if (motion.matches) {
       paintMoment(2380, pictures, true);
-      finishTimer = setTimeout(() => reset("Finn is ready for another throw."), 1300);
+      finishTimer = setTimeout(finishFetch, 1300);
       return;
     }
     const startedAt = performance.now();
@@ -181,7 +193,7 @@
       if (current !== attempt) return;
       const time = now - startedAt;
       if (time >= total) {
-        reset("Finn brought the ball back. Throw it again whenever you like.");
+        finishFetch();
         return;
       }
       paintMoment(time, pictures, false);
