@@ -76,7 +76,26 @@
       .book { width:clamp(128px, 46vw, 205px) }
     }
     @media(prefers-reduced-motion:reduce) { .desk::before, .cover { transition:none } }
-  </style>
+  
+.bound{--depth:clamp(15px,2.15vw,35px);transform-style:preserve-3d;isolation:auto;overflow:visible;border-radius:3% 2% 2% 3%;background:#102635;padding:0;border:0}
+.bound .boards,.bound .tail,.bound .binding,.bound .leaves{position:absolute;display:block;pointer-events:none}
+.bound .boards{inset:0;transform:translateZ(calc(-1 * var(--depth)));border-radius:inherit;background:#0c1821;box-shadow:0 3px 0 #090f18,1px 5px 5px #150c05cb,12px 9px 22px #160b05bd}
+.bound .leaves{right:1%;top:1%;height:98%;width:var(--depth);transform-origin:right;transform:rotateY(-90deg);background:linear-gradient(90deg,#311b0a99,transparent 28%,#fff6ca55 67%,#5e341788),repeating-linear-gradient(90deg,#c6ab7f 0 1px,#dbc59e 1px 2px,#eddbb8 2px 3px,#ae9268 3px 3.5px)}
+.bound .tail{bottom:.7%;left:1%;width:98%;height:var(--depth);transform-origin:bottom;transform:rotateX(90deg);background:linear-gradient(90deg,#351f13bb,#e7cfae42 20%,transparent 90%,#432f1e42),repeating-linear-gradient(0deg,#b09b79 0 1px,#e5cba0 1px 2px,#baa47d 2px 2.6px);box-shadow:inset 0 2px 3px #3b2117, inset 0 -2px 4px #261609}
+.bound .binding{left:0;top:0;width:var(--depth);height:100%;transform-origin:left;transform:rotateY(90deg);background:linear-gradient(90deg,#07131b,#234059 33%,#122a3c 75%,#070d10);border-radius:10%}
+.bound .cover{border-radius:inherit;box-shadow:0 2px 0 #152635,1px 3px 1px #060d13,inset 1px 1px 1px #fff2c9;transform:translateZ(1px)}
+.bound .cover img{display:block;width:100%;height:100%;border-radius:inherit}
+.bound .cover:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(100deg,#ffdc9744,transparent 36%,#07071124 85%),linear-gradient(90deg,#0008,#fff4c74d 1.4%,#04111cb3 4%,#fad89c33 5%,transparent 8%);box-shadow:inset 0 1px 1px #ffecc2a8,inset -1px -2px 1px #050a10b0}
+
+.book.bound{transform:rotateX(13deg) rotateY(-21deg) rotateZ(-5deg);box-shadow:none;transition:transform .5s;--depth:27px}
+.book.bound[aria-expanded=true]{transform:rotateY(-5deg) rotateX(6deg)}
+.book.bound[aria-expanded=true] .cover{transform:rotateY(-105deg)}
+.book.bound .inside{transform:translateZ(.2px)}
+.book-stage{gap:3rem}
+.book-copy .origin{font:clamp(17px,1.38vw,21px)/1.45 Georgia,serif;margin-top:1em;text-shadow:0 2px 4px #150c06}
+@media(max-width:700px){.book.bound{--depth:19px}.book-stage{margin-top:1rem;gap:2rem}}
+@media(prefers-reduced-motion:reduce){.book.bound{transition:none}}
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -85,8 +104,8 @@
   </header>
   <main class="desk" aria-labelledby="book-title">
     <div class="book-stage">
-      <button class="book" id="memoir" type="button" aria-label="Open Everybody Deserves to Go Home" aria-expanded="false" aria-controls="inside-cover">
-        <span class="inside" id="inside-cover" aria-hidden="true">
+      <button class="book bound" id="memoir" type="button" aria-label="Open Everybody Deserves to Go Home" aria-expanded="false" aria-controls="inside-cover">
+        <span class="boards" aria-hidden="true"></span><span class="leaves" aria-hidden="true"></span><span class="tail" aria-hidden="true"></span><span class="binding" aria-hidden="true"></span><span class="inside" id="inside-cover" aria-hidden="true">
           <strong>Everybody Deserves to Go Home</strong>
           <span>A memoir in progress</span>
           <span>Corey LaDuke<br>Ketchikan, Alaska</span>
@@ -98,7 +117,7 @@
     <section class="book-copy">
       <p>The library</p>
       <h1 id="book-title">Everybody Deserves to Go Home</h1>
-      <p class="byline">A memoir by Corey LaDuke</p>
+      <p class="byline">A memoir by Corey LaDuke</p><p class="origin">I wasn’t even trying to write a book. I just kept writing down whatever was going through my head. Kind of like journaling. Then somewhere along the way I realized I was writing a book.</p><p class="origin">I wrote it in my voice. Now I want you to hear it in my actual voice. I think that’s how I can get my story across the way I mean it.</p>
 
     </section>
   </main>
