@@ -24,9 +24,24 @@ figure:has(#cover:not([hidden])) #scene{transform:scale(1.04);object-position:44
 #story{white-space:pre-line}
 @media(max-width:780px){figure:has(#cover:not([hidden])){height:43svh}#cover{width:min(42%,19svh);bottom:20%;--depth:clamp(14px,3.2svh,25px)}#hint{font-size:12px;padding:12px 0 6px}#cover[aria-pressed=true]{transform:translate(-50%,6%) rotateY(-19deg) rotateX(13deg) scale(1.1)}}
 @media(min-width:781px) and (max-height:650px){#cover{width:29svh}}
+
+.desk-weather{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.desk-weather canvas{position:absolute;left:66.93%;top:0;width:33.07%;height:30.27%;clip-path:polygon(0 0,100% 0,100% 100%,0 96%);opacity:.88}
+.lamp-pool{position:absolute;inset:0;background:radial-gradient(ellipse 10% 7% at 27.3% 32%,#ffdc85bd,transparent 87%),radial-gradient(ellipse 19% 14% at 29% 62%,#ffae5396,transparent 94%),radial-gradient(ellipse 14% 29% at 28% 46%,#ffad4447,transparent);opacity:.26;animation:lamplight 9.7s ease-in-out infinite}
+@keyframes lamplight{0%,100%{opacity:.24}19%{opacity:.34}32%{opacity:.26}38%{opacity:.39}46%{opacity:.29}66%{opacity:.33}76%{opacity:.2}89%{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.lamp-pool{animation:none}.desk-weather canvas{display:none}}
+
+figure:has(#cover:not([hidden])){height:auto;min-height:0;aspect-ratio:3/2;width:100%}
+figure:has(#cover:not([hidden])) #scene{position:absolute;inset:0;transform:none;object-position:center}
+figure:has(#cover:not([hidden])):after{background:radial-gradient(ellipse at center,transparent 65%,#02091655)}
+#cover[hidden]~.desk-weather{display:none}
+#cover{width:30%;bottom:24%;left:50%;--depth:clamp(15px,2.55vw,44px)}
+#cover[aria-pressed=true]{transform:translate(-50%,12%) rotateY(-19deg) rotateX(12deg) scale(1.15)}
+@media(min-width:781px){main:has(#cover:not([hidden])){grid-template-columns:60% 40%}main:has(#cover:not([hidden])) article{padding:1.5rem 4vw}}
+@media(max-width:780px){#cover{--depth:clamp(11px,4vw,25px)}#hint{padding:5px 0}}
 </style></head>
 <body><header><a href="https://studioladuke.com/">Studio LaDuke</a><small>Ketchikan, AK</small></header>
-<main><figure><img id="scene" alt=""><button class="bound" id="cover" aria-label="Pick up Everybody Deserves to Go Home" aria-pressed="false" hidden><span class="boards" aria-hidden="true"></span><span class="leaves" aria-hidden="true"></span><span class="tail" aria-hidden="true"></span><span class="binding" aria-hidden="true"></span><span class="cover"><img src="https://studioladuke.com/assets/everybody-home-cover.webp" alt="Everybody Deserves to Go Home by Corey LaDuke"></span></button><small id="hint">Tap to pick up the book</small></figure>
+<main><figure><img id="scene" alt=""><button class="bound" id="cover" aria-label="Pick up Everybody Deserves to Go Home" aria-pressed="false" hidden><span class="boards" aria-hidden="true"></span><span class="leaves" aria-hidden="true"></span><span class="tail" aria-hidden="true"></span><span class="binding" aria-hidden="true"></span><span class="cover"><img src="https://studioladuke.com/assets/everybody-home-cover.webp" alt="Everybody Deserves to Go Home by Corey LaDuke"></span></button><span class="desk-weather" aria-hidden="true"><canvas width="508" height="310"></canvas><span class="lamp-pool"></span></span><small id="hint">Tap to pick up the book</small></figure>
 <article aria-live="polite"><small id="tag"></small><h1 id="title">Pull up a chair.</h1><p id="story"></p><div id="demo" hidden></div><a id="room" href="https://studioladuke.com/books.html" target="_blank" rel="noopener">Open the library ↗</a></article></main>
 <div id="bar"></div><footer><button id="prev">← Back</button><output id="count"></output><button id="next">Next →</button></footer>
 <noscript><a href="https://studioladuke.com/directory.html">Visit the rooms</a></noscript>
@@ -55,4 +70,4 @@ if(i===3){let j=0;const lines=['Here in Ketchikan, I started with a drawing.','S
 window.scrollTo(0,0)}
 el('prev').onclick=()=>draw(i-1);el('next').onclick=()=>draw(i+1);document.onkeydown=e=>{if(e.key==='ArrowRight')draw(i+1);if(e.key==='ArrowLeft'&&i)draw(i-1)};
 document.querySelector('figure').onpointermove=e=>{let f=e.currentTarget,x=e.offsetX/f.clientWidth;f.style.setProperty('--x',(0.5-x)*4+'%');f.style.setProperty('--dx',(x-.5)*12+'%');f.style.setProperty('--pos',x*100+'%')};draw(0)
-</script></body></html>
+</script><script src="/assets/desk-rain.js" defer></script></body></html>
