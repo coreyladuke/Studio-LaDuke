@@ -27,7 +27,7 @@
     }
     .desk::before { content:""; position:absolute; z-index:-1; inset:0; background:#100f1bc4; opacity:0; transition:opacity .35s }
     .lights-off .desk::before { opacity:1 }
-    .book-stage { display:grid; justify-items:center; gap:1rem; perspective:1200px }
+    .book-stage { display:grid; justify-items:center; gap:1rem; perspective:2400px }
     .book {
       position:relative;
       width:min(100%, 230px);
@@ -87,13 +87,13 @@
 .bound .cover img{display:block;width:100%;height:100%;border-radius:inherit}
 .bound .cover:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(100deg,#ffdc9744,transparent 36%,#07071124 85%),linear-gradient(90deg,#0008,#fff4c74d 1.4%,#04111cb3 4%,#fad89c33 5%,transparent 8%);box-shadow:inset 0 1px 1px #ffecc2a8,inset -1px -2px 1px #050a10b0}
 
-.book.bound{transform:rotateX(13deg) rotateY(-21deg) rotateZ(-5deg);box-shadow:none;transition:transform .5s;--depth:27px}
-.book.bound[aria-expanded=true]{transform:rotateY(-5deg) rotateX(6deg)}
+.book.bound{transform:rotateX(16deg) rotateY(-28deg) rotateZ(-4deg);box-shadow:none;transition:transform .5s;--depth:36px}
+.book.bound[aria-expanded=true]{transform:rotateY(-16deg) rotateX(12deg)}
 .book.bound[aria-expanded=true] .cover{transform:rotateY(-105deg)}
 .book.bound .inside{transform:translateZ(.2px)}
 .book-stage{gap:3rem}
 .book-copy .origin{font:clamp(17px,1.38vw,21px)/1.45 Georgia,serif;margin-top:1em;text-shadow:0 2px 4px #150c06}
-@media(max-width:700px){.book.bound{--depth:19px}.book-stage{margin-top:1rem;gap:2rem}}
+@media(max-width:700px){.book.bound{--depth:26px}.book-stage{margin-top:1rem;gap:2rem}}
 @media(prefers-reduced-motion:reduce){.book.bound{transition:none}}
 </style>
 </head>
