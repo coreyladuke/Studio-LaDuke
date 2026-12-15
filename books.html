@@ -95,6 +95,24 @@
 .book-copy .origin{font:clamp(17px,1.38vw,21px)/1.45 Georgia,serif;margin-top:1em;text-shadow:0 2px 4px #150c06}
 @media(max-width:700px){.book.bound{--depth:26px}.book-stage{margin-top:1rem;gap:2rem}}
 @media(prefers-reduced-motion:reduce){.book.bound{transition:none}}
+
+.desk-weather{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.desk-weather canvas{position:absolute;left:66.93%;top:0;width:33.07%;height:30.27%;clip-path:polygon(0 0,100% 0,100% 100%,0 96%);opacity:.88}
+.lamp-pool{position:absolute;inset:0;background:radial-gradient(ellipse 10% 7% at 27.3% 32%,#ffdc85bd,transparent 87%),radial-gradient(ellipse 19% 14% at 29% 62%,#ffae5396,transparent 94%),radial-gradient(ellipse 14% 29% at 28% 46%,#ffad4447,transparent);opacity:.26;animation:lamplight 9.7s ease-in-out infinite}
+@keyframes lamplight{0%,100%{opacity:.24}19%{opacity:.34}32%{opacity:.26}38%{opacity:.39}46%{opacity:.29}66%{opacity:.33}76%{opacity:.2}89%{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.lamp-pool{animation:none}.desk-weather canvas{display:none}}
+
+.desk{grid-template-columns:58% 42%;padding:0;gap:0;background:#21160f}
+.book-stage{position:relative;display:block;aspect-ratio:3/2;width:100%;background:#25180c url('assets/writing-desk.webp') center/cover}
+.book-stage::before{content:'';position:absolute;inset:0;background:#0c1122a8;opacity:0;z-index:1;pointer-events:none;transition:opacity .5s}
+.book-stage .bound{position:absolute;width:30%;bottom:24%;left:35%;z-index:2;--depth:clamp(14px,2.55vw,44px);transform-origin:center bottom}
+.tap-note{position:absolute;bottom:1.7%;width:100%;text-align:center;left:0;z-index:2;font-size:clamp(13px,1.2vw,19px)}
+.book-copy{padding:2rem 4vw;z-index:1}
+.lights-off .lamp-pool{display:none}
+.lights-off .book-stage::before{opacity:1}
+.lights-off .book-stage .bound{filter:brightness(.8)}
+@media(max-width:780px){.desk{display:block;min-height:auto}.book-stage .bound{--depth:clamp(11px,4vw,25px)}.book-copy{padding:1.4rem 6vw}}
+@media(prefers-reduced-motion:reduce){.book-stage::before{transition:none}}
 </style>
 </head>
 <body>
@@ -103,7 +121,7 @@
     <button type="button" id="lamp-button" aria-pressed="true">Desk lamp on</button>
   </header>
   <main class="desk" aria-labelledby="book-title">
-    <div class="book-stage">
+    <div class="book-stage"><span class="desk-weather" aria-hidden="true"><canvas width="508" height="310"></canvas><span class="lamp-pool"></span></span>
       <button class="book bound" id="memoir" type="button" aria-label="Open Everybody Deserves to Go Home" aria-expanded="false" aria-controls="inside-cover">
         <span class="boards" aria-hidden="true"></span><span class="leaves" aria-hidden="true"></span><span class="tail" aria-hidden="true"></span><span class="binding" aria-hidden="true"></span><span class="inside" id="inside-cover" aria-hidden="true">
           <strong>Everybody Deserves to Go Home</strong>
@@ -149,5 +167,5 @@
       lamp.textContent = isOff ? "Desk lamp off" : "Desk lamp on";
     });
   </script>
-</body>
+<script src="/assets/desk-rain.js" defer></script></body>
 </html>
